@@ -1,0 +1,567 @@
+<!-- Copyright © 2026 Shahryar Zainaee. All rights reserved. For educational use only. -->
+<!-- Action Potential Simulator v.1 -->
+
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Action Potential Simulator</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#fff}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(6px,2vw,24px)}
+.tool{width:100%;max-width:min(1400px,calc((100vh - 115px) * 1.5537));max-width:min(1400px,calc((100dvh - 115px) * 1.5537));border:1px solid #d2d8df;border-radius:12px;overflow:hidden;background:white;box-shadow:0 3px 16px #182c4510}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:clamp(8px,1.3vw,16px);border-bottom:1px solid #e2e6eb}
+button{font:600 16px Arial,Helvetica,sans-serif;background:#2768c9;color:#fff;border:0;border-radius:7px;padding:11px 22px;min-height:44px;cursor:pointer;touch-action:manipulation}
+#chemical{background:#268d76}#electrical{background:#357bc5}
+button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #91b9ff;outline-offset:3px}
+.controls{align-items:center;gap:12px 18px}
+.switch{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.switch legend{float:left;font-size:12px;font-weight:600;color:#526070;margin-right:2px}
+.options{display:inline-flex;position:relative;background:#edf1f5;border:1px solid #dce3e9;border-radius:9px;padding:3px;gap:3px}
+.options label{position:relative;cursor:pointer;white-space:nowrap}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{display:block;padding:9px 13px;border-radius:6px;color:#526070;font-size:14px;font-weight:600;line-height:20px;transition:background .15s,color .15s}
+.options input:checked+span{background:#fff;color:#243b54;box-shadow:0 1px 4px #152b4126}
+#chemical:checked+span{background:#268d76;color:white}#electrical:checked+span{background:#357bc5;color:white}
+.options input:focus-visible+span{outline:3px solid #91b9ff;outline-offset:2px}
+.switch:disabled{opacity:.65}.switch:disabled label{cursor:default}
+#play{display:flex;align-items:center;gap:8px;background:#c62828;min-width:108px;justify-content:center;padding:10px 19px}
+#play svg{width:15px;height:15px;aspect-ratio:1;flex-shrink:0}
+@media(max-width:650px){.controls{gap:8px;padding:8px}.switch{gap:5px}.options span{font-size:12px;padding:7px 9px}.switch legend{font-size:11px}#play{min-width:85px;min-height:36px;padding:8px 12px}}
+svg{width:100%;height:auto;display:block;aspect-ratio:1100/708;overflow:hidden}
+@media(max-width:600px) and (orientation:portrait){.tool{max-width:100%}body{align-items:center}button{font-size:clamp(12px,3.5vw,16px);padding:10px 12px}}
+.status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:7px 12px;border-bottom:1px solid #e2e6eb;color:#536170;font-size:13px}.status strong{font-size:26px;color:#243b54;font-variant-numeric:tabular-nums;min-width:116px;text-align:center}.status #phase{font-weight:700;font-size:15px}.status #reset{background:#e9edf2;color:#374151;padding:5px 12px;min-height:28px;font-size:12px}.tool{max-width:min(1400px,calc((100dvh - 165px) * 1.5537))}@media(max-width:600px){.tool{max-width:100%}.status{font-size:11px;gap:5px 10px}.status strong{font-size:20px;min-width:95px}.status #phase{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="tool" aria-label="Interactive membrane animation">
+<div class="controls">
+ <fieldset class="switch" id="stimSwitch"><legend>Stimulation</legend><div class="options">
+ <label><input id="chemical" type="radio" name="stimulation" value="chemical" checked><span>Chemical</span></label>
+ <label><input id="electrical" type="radio" name="stimulation" value="electrical"><span>Electrical</span></label>
+ </div></fieldset>
+ <fieldset class="switch" id="speedSwitch"><legend>Speed</legend><div class="options">
+ <label><input type="radio" name="speed" value="slow" checked><span>2,000× slower</span></label>
+ <label><input type="radio" name="speed" value="real"><span>Actual speed</span></label>
+ </div></fieldset>
+ <button id="play" type="button"><span id="playText">FIRE</span></button>
+</div>
+<div class="status"><span id="phase">Resting potential</span><strong id="voltage">−70 mV</strong><button id="reset" type="button">Reset</button></div>
+<svg id="scene" viewBox="0 0 1100 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic sodium and potassium tracer ions; channels represent populations, and ion numbers and sizes are not to scale">
+<defs>
+ <clipPath id="particleBounds"><rect x="0" y="0" width="1100" height="650"/></clipPath>
+ <linearGradient id="inside" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff7ca"/><stop offset="1" stop-color="#fffef6"/></linearGradient>
+ <linearGradient id="channelBg" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#edf5fa"/><stop offset="1" stop-color="#fff7ca"/></linearGradient>
+</defs>
+<rect width="1100" height="650" fill="#fff"/>
+<rect y="369" width="1100" height="281" fill="url(#inside)"/>
+<rect y="257" width="1100" height="136" fill="#edf5fa"/>
+
+<g id="lipids"/>
+<g id="channels"/>
+<g font-size="27" font-weight="600" fill="#747b80"><text x="26" y="39">Extracellular space</text><text x="26" y="640">Intracellular space</text></g>
+<g id="ions" clip-path="url(#particleBounds)"/>
+<g id="stimulus" pointer-events="none"/>
+<rect y="650" width="1100" height="58" fill="#fff"/>
+<path d="M0 650 H1100" stroke="#dce3e8"/>
+<g font-size="14" font-weight="600" text-anchor="middle" fill="#374151">
+ <circle cx="95" cy="663" r="5.5" fill="#36a68b"/><text x="95" y="682">Ligand-gated Na⁺</text><text x="95" y="700">ion channel</text>
+ <circle cx="275" cy="663" r="5.5" fill="#357bc5"/><text x="275" y="682">Voltage-gated Na⁺</text><text x="275" y="700">ion channel</text>
+ <circle cx="455" cy="663" r="5.5" fill="#e9a11c"/><text x="455" y="682">Voltage-gated K⁺</text><text x="455" y="700">ion channel</text>
+ <circle cx="635" cy="663" r="5.5" fill="#9162b5"/><text x="635" y="682">Na⁺/K⁺ pump</text><text x="635" y="700">3 Na⁺ : 2 K⁺</text>
+ <circle cx="815" cy="663" r="5.5" fill="#647e90"/><text x="815" y="682">K⁺ leak (non-gated)</text><text x="815" y="700">ion channel</text>
+ <circle cx="995" cy="663" r="5.5" fill="#b67d80"/><text x="995" y="682">Na⁺ leak (non-gated)</text><text x="995" y="700">ion channel</text>
+</g>
+</svg>
+</main>
+<script>
+'use strict';
+let deferDraw=false;
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},parent)=>{const node=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(parent)parent.appendChild(node);return node;};
+const lipids=document.getElementById('lipids');
+for(let x=12;x<1100;x+=29){
+ for(const y of [273,377])el('circle',{cx:x,cy:y,r:14,fill:'#94b9db',stroke:'#759bc2','stroke-width':.7},lipids);
+ for(const d of [-5,5])el('path',{d:`M ${x+d} 286 Q ${x+d*1.8} 305 ${x+d} 323 M ${x+d} 364 Q ${x+d*1.8} 345 ${x+d} 327`,fill:'none',stroke:'#8299b0','stroke-width':3,'stroke-linecap':'round'},lipids);
+}
+const channels=[];
+const channelTypes=[['#36a68b','#268d76'],['#4a91d1','#2868a7'],['#f3b72f','#c48615']];
+for(const [i,x] of [95,275,455].entries()){
+ const g=el('g',{transform:`translate(${x} 325)`},document.getElementById('channels'));
+ el('rect',{x:-73,y:-90,width:146,height:180,rx:45,fill:'url(#channelBg)'},g);
+ const [color,stroke]=channelTypes[i];
+ const left=el('path',{fill:color,stroke,'stroke-width':1.3},g);
+ const right=el('path',{fill:color,stroke,'stroke-width':1.3},g);
+ channels.push({x,left,right,gap:0,target:0,ligand:i===0});
+}
+// Alternating-access transporter. The membrane-spanning body stays in place;
+// a conformational change moves the binding pockets, not a rigid 180-degree rotation.
+// The particle radius is also the radius used to construct each binding pocket.
+const ionRadius={Na:16,K:20,Cl:21.3,A:22};
+const pump={x:635,active:false,orientation:'down',pose:0};
+const pg=el('g',{transform:'translate(635 325)'},document.getElementById('channels'));
+const pumpRX=83,pumpRY=106;
+el('rect',{x:-85,y:-108,width:170,height:216,rx:50,fill:'url(#channelBg)'},pg);
+const pumpBody=el('ellipse',{cx:0,cy:0,rx:pumpRX,ry:pumpRY,fill:'#b997d9',stroke:'#4d2869','stroke-width':1.7},pg);
+// One continuous, scalloped path. There are no independent circle elements.
+const pumpCavity=el('path',{fill:'#6f3099',stroke:'#4d2869','stroke-width':1.5,'stroke-linejoin':'round'},pg);
+const pumpSlots={Na:[[-26,-27],[-34,10],[-38,47]],K:[[31,-10],[37,37]]};
+const pocketRadius=type=>ionRadius[type]+1.1; // allows for both thin outlines
+const slotShift=32;
+function pumpWorld(type,i,pose){
+ const [x,y]=pumpSlots[type][i];
+ return {x:pump.x+x,y:325+y-slotShift*pose};
+}
+function cavityPath(pose){
+ // Three circular scallops on the left and two larger ones on the right.
+ // Each arc uses the exact same center as the corresponding bound particle.
+ const opening=(side)=>{
+  const f=side<0?Math.max(0,2*pose-1):Math.max(0,1-2*pose);
+  const w=53*f;
+  const tip=side<0?-57-slotShift*pose:76-slotShift*pose;
+  const rim=side*pumpRY*Math.sqrt(1-(w/pumpRX)**2);
+  return {w,y:tip+(rim-tip)*f,f,side};
+ };
+ const top=opening(-1),bottom=opening(1);
+ const cap=(o,direction)=>{
+  if(o.f===1)return `A ${pumpRX} ${pumpRY} 0 0 0 ${direction*o.w} ${o.y}`;
+  const control=o.y+o.side*o.f*9;
+  return `Q 0 ${control} ${direction*o.w} ${o.y}`;
+ };
+ const path=[`M ${-top.w} ${top.y}`];
+ for(let i=0;i<pumpSlots.Na.length;i++){
+  const p=pumpWorld('Na',i,pose),x=p.x-pump.x,y=p.y-325,r=pocketRadius('Na');
+  path.push(`L ${x} ${y-r}`,`A ${r} ${r} 0 0 0 ${x} ${y+r}`);
+ }
+ path.push(`L ${-bottom.w} ${bottom.y}`,cap(bottom,1));
+ for(let i=pumpSlots.K.length-1;i>=0;i--){
+  const p=pumpWorld('K',i,pose),x=p.x-pump.x,y=p.y-325,r=pocketRadius('K');
+  path.push(`L ${x} ${y+r}`,`A ${r} ${r} 0 0 0 ${x} ${y-r}`);
+ }
+ path.push(`L ${top.w} ${top.y}`,cap(top,-1),'Z');
+ return path.join(' ');
+}
+function setPumpPose(pose=0){
+ pump.pose=pose;pump.orientation=pose===0?'down':pose===1?'up':'occluded';
+ if(!deferDraw)pumpCavity.setAttribute('d',cavityPath(pose));
+}
+function setPump(active){pump.active=active;if(!active)setPumpPose(0);}
+setPumpPose(0);
+// Two permanently open, ion-selective leak pathways.
+const leakK=815, leakNa=995;
+const lg=el('g',{transform:`translate(${leakK} 325)`},document.getElementById('channels'));
+el('rect',{x:-73,y:-90,width:146,height:180,rx:45,fill:'url(#channelBg)'},lg);
+const leakChannel={x:leakK,left:el('path',{fill:'#829ba7',stroke:'#526878','stroke-width':1.3},lg),right:el('path',{fill:'#829ba7',stroke:'#526878','stroke-width':1.3},lg),gap:ionRadius.K+.65,target:ionRadius.K+.65,ligand:false,leak:true};
+drawChannel(leakChannel);
+const ng=el('g',{transform:`translate(${leakNa} 325)`},document.getElementById('channels'));
+el('rect',{x:-73,y:-90,width:146,height:180,rx:45,fill:'url(#channelBg)'},ng);
+const sodiumLeak={x:leakNa,left:el('path',{fill:'#b67d80',stroke:'#87565c','stroke-width':1.3},ng),right:el('path',{fill:'#b67d80',stroke:'#87565c','stroke-width':1.3},ng),gap:ionRadius.Na+.65,target:ionRadius.Na+.65,ligand:false,leak:true};drawChannel(sodiumLeak);
+// ATP indicates the energy-dependent transporter without covering binding sites.
+const activity=el('g',{},pg);
+const pumpPulse=el('text',{x:0,y:119,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#79509b'},activity);pumpPulse.textContent='ATP';
+function drawChannel(c){
+ if(deferDraw)return;
+ const w=c.gap;
+ const inner=c.leak?`L ${-w} -76`:`C ${-w-4} 34 ${-w-4} -34 ${-w} -76`;
+ const shape=`M ${-w} -76 C ${-w-17} -104 -70 -86 -73 -48 C -80 -13 -80 13 -73 48 C -70 86 ${-w-17} 104 ${-w} 76 ${inner} Z`;
+ c.left.setAttribute('fill-rule','evenodd');c.left.setAttribute('d',c.ligand?shape+' '+starPath(18,8,7,-47,-64):shape);c.right.setAttribute('d',shape);c.right.setAttribute('transform','scale(-1 1)');
+}
+// Particles are free discs in two bounded compartments, not assigned slots.
+const R=Math.max(...Object.values(ionRadius)), ions=[];
+const bounds=side=>side==='out'?{min:65,max:211}:{min:470,max:595};
+const rand=(a,b)=>a+Math.random()*(b-a);
+function makeIon(type,side){
+ const {min,max}=bounds(side),r=ionRadius[type];let x,y;
+ for(let attempt=0;attempt<5000;attempt++){
+  x=rand(R+2,1100-R-2);y=rand(min,max);
+  if(ions.every(p=>p.side!==side||Math.hypot(p.x-x,p.y-y)>p.r+r+1))break;
+ }
+ const g=el('g',{transform:`translate(${x} ${y})`},document.getElementById('ions'));
+ el('circle',{r,fill:type==='Na'?'#c84863':type==='K'?'#48a457':type==='Cl'?'#778da6':'#9a829e',stroke:type==='Na'?'#9f304c':type==='K'?'#347e45':'#64748b','stroke-width':.65},g);
+ const t=el('text',{x:0,y:0,dy:'.35em','text-anchor':'middle','font-size':type==='Na'?15:18.5,'font-weight':700,fill:'#fff',stroke:'none','stroke-width':.55,'paint-order':'stroke'},g);t.textContent=({Na:'Na⁺',K:'K⁺',Cl:'Cl⁻',A:'A⁻'})[type];
+ ions.push({type,g,x,y,side,r,vx:rand(-4,4),vy:rand(-4,4),state:'free',burst:0});
+}
+function populate(){
+ for(const p of ions)p.g.remove();ions.length=0;
+ // Bulk charge balance in each illustrative compartment.
+ for(const [type,side,n] of [['Na','out',17],['Na','in',4],['K','in',16],['K','out',3],['Cl','out',20],['Cl','in',3],['A','in',17]])
+  for(let i=0;i<n;i++)makeIon(type,side);
+}
+populate();
+const phaseLabel=document.getElementById('phase'),voltLabel=document.getElementById('voltage');
+let voltage=0,currentPhase='Resting potential',restReady=false;
+
+function setVoltage(v,phase){
+ voltage=v;currentPhase=phase;if(deferDraw)return;const rounded=Math.round(v*10)/10;
+ voltLabel.textContent=(rounded>0?'+':rounded<0?'−':'')+Math.abs(rounded).toFixed(1)+' mV';phaseLabel.textContent=phase;
+}
+
+function rampVoltage(to,ms,phase,detail){return new Promise(resolve=>{const from=voltage,start=performance.now();function tick(now){const t=Math.min(1,Math.max(0,(now-start)/ms));setVoltage(from+(to-from)*t,phase,detail);if(t<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});}
+const pick=(type,side,n,x,y=side==='out'?bounds('out').max:bounds('in').min)=>{return ions.filter(p=>p.type===type&&p.side===side&&p.state==='free').sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,n);};
+
+// The ligand and its binding site use a matching star shape.
+const stimulus=document.getElementById('stimulus');
+const ligand={x:550,y:25,home:[550,25],moving:false,docked:false};
+function starPath(R=18,r=8,points=7,cx=0,cy=0){let d='';for(let i=0;i<points*2;i++){const a=-Math.PI/2+i*Math.PI/points,rad=i%2===0?R:r,x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;d+=(i===0?`M ${x} ${y}`:` L ${x} ${y}`);}return d+' Z';}
+const ligandG=el('g',{},stimulus);
+el('path',{d:starPath(18,8,7),fill:'#ffff00',stroke:'#635b00','stroke-width':1,'stroke-linejoin':'round'},ligandG);
+ligandG.setAttribute('transform',`translate(${ligand.x} ${ligand.y})`);
+
+const flash=el('g',{transform:'translate(229 272)',opacity:0},stimulus);
+el('circle',{r:49,fill:'#fff4a6',opacity:.48},flash);
+el('path',{d:'M 8 -48 L -25 3 L -3 3 L -13 47 L 29 -12 L 6 -12 Z',fill:'#ffdb42',stroke:'#a86c00','stroke-width':2.5,'stroke-linejoin':'round'},flash);
+let last=null, job=null, mixing=0, realJob=null;
+let nextIdleLeak=Infinity, restPromise=null, neutralTimer=null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function walls(p){
+ const {min,max}=bounds(p.side);
+ // Recover from invalid coordinates instead of letting an ion disappear.
+ if(!Number.isFinite(p.x))p.x=rand(R+1,1100-R-1);
+ if(!Number.isFinite(p.y))p.y=rand(min,max);
+ if(!Number.isFinite(p.vx))p.vx=0;
+ if(!Number.isFinite(p.vy))p.vy=0;
+ if(p.x<R+1){p.x=R+1;p.vx=Math.abs(p.vx);}
+ if(p.x>1100-R-1){p.x=1100-R-1;p.vx=-Math.abs(p.vx);}
+ if(p.y<min){p.y=min;p.vy=Math.abs(p.vy);}
+ if(p.y>max){p.y=max;p.vy=-Math.abs(p.vy);}
+}
+// Gentle short-range repulsion gives resting particles breathing room without
+// imposing a grid. It is disabled for ions drawn toward an active pore.
+function spread(a,b,dt){
+ if(a.state!=='free'||b.state!=='free'||a.side!==b.side)return;
+ let dx=b.x-a.x,dy=b.y-a.y;const d2=dx*dx+dy*dy;
+ const range=a.r+b.r+11;
+ if(d2>=range*range||d2<.000001)return;const d=Math.sqrt(d2);
+ const impulse=24*(1-d/range)*dt;
+ a.vx-=dx/d*impulse;a.vy-=dy/d*impulse;
+ b.vx+=dx/d*impulse;b.vy+=dy/d*impulse;
+}
+// Equal-mass discs exchange normal momentum when they collide.
+function collide(a,b){
+ let dx=b.x-a.x,dy=b.y-a.y;const d2=dx*dx+dy*dy;
+ const D=a.r+b.r;
+ if(d2>=D*D)return;let dist=Math.sqrt(d2);
+ if(dist<.001){dx=1;dy=0;dist=1;}
+ const nx=dx/dist,ny=dy/dist,over=(D-dist)*.5+.02;
+ a.x-=nx*over;a.y-=ny*over;b.x+=nx*over;b.y+=ny*over;
+ const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+ if(rel<0){
+  const impulse=-(1+.96)*rel/2;
+  a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny;
+ }
+ // A modest separating kick lets freely suspended discs drift apart farther.
+ if(a.state==='free'&&b.state==='free'){
+  const separating=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+  const extra=Math.max(0,(18-separating)/2);
+  a.vx-=extra*nx;a.vy-=extra*ny;b.vx+=extra*nx;b.vy+=extra*ny;
+ }
+}
+function lane(x,down,group){return {x,down,group,remaining:new Set(group),lastEntry:-Infinity,entered:0};}
+function entryY(l){return l.down?211:466;}
+function exitY(l){return l.down?466:211;}
+function launch(p,l){
+ p.state='transit';p.transit={lane:l,progress:0,approach:0,sx:p.x,sy:p.y};p.vx=p.vy=0;
+ l.remaining.delete(p);l.entered++;
+}
+function eject(p,l){
+ p.state='free';p.side=l.down?'in':'out';p.x=l.x;p.y=exitY(l);p.transit=null;
+ // Random ejection angle, with enough outward momentum to leave the pore.
+ const theta=rand(-1.23,1.23),speed=rand(230,420);
+ p.vx=Math.sin(theta)*speed;p.vy=(l.down?1:-1)*Math.cos(theta)*speed;p.burst=2.2;
+}
+// After recovery, gently bias free motion away from crowded regions. Rank
+// is recomputed continuously; no particle has an assigned destination.
+function redistribute(group,dt,strength){
+ if(group.length<2)return;
+ const b=bounds(group[0].side);
+ for(const [axis,vel,lo,hi,limit] of [['x','vx',R+1,1100-R-1,85],['y','vy',b.min,b.max,30]]){
+  const ordered=[...group].sort((a,b)=>a[axis]-b[axis]);
+  for(let i=0;i<ordered.length;i++){
+   const p=ordered[i],ideal=lo+(hi-lo)*(i+.5)/ordered.length;
+   const error=ideal-p[axis];
+   // Allow random local variation; correct only larger density imbalances.
+   const deadband=axis==='x'?28:12;
+   const correction=Math.sign(error)*Math.max(0,Math.abs(error)-deadband);
+   const desired=clamp(correction*.65,-limit,limit);
+   p[vel]+=(desired-p[vel])*Math.min(1,dt*1.6*strength);
+  }
+ }
+}
+// Schematic teaching periods: AP 4 ms, pump 4 ms, leak 4 ms.
+// Suspended-particle motion uses wall-clock seconds independently.
+const PERIOD=4, PUMP_PERIOD=1*PERIOD, LEAK_PERIOD=1*PERIOD, VREST=-70,VTHRESH=-50,VPEAK=37,VTROUGH=-87;
+// Small illustrative residual voltage deviation after the spike.
+const RECOVERY_OFFSET=2;
+const leakGap=()=>speedSelected()==='real'?rand(500,3000):1;
+const smooth=t=>t*t*(3-2*t), suction=t=>.2*t+.8*t*t;
+const lerp=(a,b,f)=>a+(b-a)*clamp(f,0,1);
+let timeline=null,idle=null,simNow=0,running=false,lastFrame=null;
+let nextLeak=Infinity,recoveryPending=false,maintenancePumpPending=false,ligandRelease=null;
+const stimSwitch=document.getElementById('stimSwitch'),speedSwitch=document.getElementById('speedSwitch'),play=document.getElementById('play'),playText=document.getElementById('playText'),reset=document.getElementById('reset');
+const modeSelected=()=>document.querySelector('input[name="stimulation"]:checked').value;
+const speedSelected=()=>document.querySelector('input[name="speed"]:checked').value;
+const timeScale=()=>speedSelected()==='slow'?2000:1;
+nextLeak=simNow+leakGap();
+speedSwitch.addEventListener('change',()=>{nextLeak=simNow+leakGap();});
+const mouthY=down=>down?bounds('out').max:bounds('in').min;
+const destinationY=down=>down?bounds('in').min:bounds('out').max;
+function event(type,x,down,start,enter,end){return {type,x,down,start,enter,end,p:null,origin:null,finished:false,crossing:0};}
+// All selected ions begin approaching together. Sort by distance at the start;
+// stagger arrivals, not departures. The same pore speed and spacing apply to
+// all channels. A fixed teaching interval makes the two playback speeds exact.
+function groupEvents(type,count,x,down,start,end,factor=1){
+ const pass=.42*factor, spacing=.105*factor;
+ return Array.from({length:count},(_,i)=>{
+  const finish=end-(count-1-i)*spacing;
+  return event(type,x,down,start,finish-pass,finish);
+ });
+}
+function pumpEvent(type,slot,start,bindEnd,flipStart,flipEnd,releaseStart,releaseEnd){
+ return {kind:'pump',type,slot,p:null,start,end:releaseEnd,bindEnd,flipStart,flipEnd,releaseStart,origin:null,finished:false};
+}
+function claim(q,p){q.p=p;q.origin={x:p.x,y:p.y};p.state='approach';p.vx=p.vy=0;}
+function guide(p,x,y){p.x=x;p.y=y;}
+function updateEvent(q,t){
+ if(q.finished||t<q.start)return;
+ if(!q.origin){
+  const side=q.kind==='pump'?(q.type==='Na'?'in':'out'):(q.down?'out':'in');
+  const p=pick(q.type,side,1,q.kind==='pump'?pump.x:q.x)[0];
+  if(!p){q.finished=true;q.missed=true;return;}
+  claim(q,p);
+ }
+ const p=q.p;
+ if(q.kind==='pump'){
+  const fromSide=q.type==='Na'?'in':'out',toSide=q.type==='Na'?'out':'in';
+  const initialPose=q.type==='Na'?0:1,finalPose=1-initialPose;
+  const slotA=pumpWorld(q.type,q.slot,initialPose),slotB=pumpWorld(q.type,q.slot,finalPose);
+  const exitY=toSide==='out'?bounds('out').max:bounds('in').min;
+  if(t<q.bindEnd){
+   const f=clamp((t-q.start)/(q.bindEnd-q.start),0,1),mouth=fromSide==='in'?bounds('in').min:bounds('out').max;
+   const d1=Math.hypot(slotA.x-q.origin.x,mouth-q.origin.y),d2=Math.abs(slotA.y-mouth),a=(d1/.6)/(d1/.6+d2);
+   if(f<a){const u=suction(f/Math.max(a,1e-9));p.state='approach';guide(p,lerp(q.origin.x,slotA.x,u),lerp(q.origin.y,mouth,u));}
+   else{p.state='realTransit';guide(p,slotA.x,lerp(mouth,slotA.y,(f-a)/Math.max(1-a,1e-9)));}
+  }else if(t<q.releaseStart){
+   const f=smooth(clamp((t-q.flipStart)/(q.flipEnd-q.flipStart),0,1));
+   const pos=pumpWorld(q.type,q.slot,initialPose+(finalPose-initialPose)*f);
+   p.state='realTransit';guide(p,pos.x,pos.y);
+  }else if(t<q.end){
+   const f=suction(clamp((t-q.releaseStart)/(q.end-q.releaseStart),0,1));
+   p.state='realTransit';guide(p,slotB.x,lerp(slotB.y,exitY,f));
+  }
+  if(t>=q.end-1e-9){
+   p.state='free';p.side=toSide;p.x=slotB.x;p.y=exitY;
+   const theta=rand(-.8,.8),speed=rand(230,420),dir=toSide==='out'?-1:1;
+   p.vx=Math.sin(theta)*speed;p.vy=dir*Math.cos(theta)*speed;p.burst=2.2;q.finished=true;
+  }
+  return;
+ }
+ const entry=mouthY(q.down),exit=destinationY(q.down);
+ q.crossing=clamp((t-q.enter)/(q.end-q.enter),0,1);
+ if(t<q.enter){
+  const f=suction(clamp((t-q.start)/Math.max(1e-9,q.enter-q.start),0,1));
+  p.state='approach';guide(p,lerp(q.origin.x,q.x,f),lerp(q.origin.y,entry,f));
+ }else{p.state='realTransit';guide(p,q.x,lerp(entry,exit,q.crossing));}
+ if(t>=q.end-1e-9){eject(p,q);p.y=exit;q.crossing=1;q.finished=true;}
+}
+// Process simultaneous departures as a group. No ion is reserved before its
+// channel opens. Chronological processing also works when 1x skips frames.
+function advanceEvents(job,t){
+ if(!job.ordered){job.ordered=[...job.events].sort((a,b)=>a.start-b.start);job.cursor=0;}
+ while(job.cursor<job.ordered.length&&job.ordered[job.cursor].start<=t+1e-9){
+  const q=job.ordered[job.cursor];
+  for(let i=0;i<job.cursor;i++)updateEvent(job.ordered[i],q.start);
+  updateEvent(q,q.start);job.cursor++;
+ }
+ for(let i=0;i<job.cursor;i++)updateEvent(job.ordered[i],t);
+}
+// All three Na ions approach at once; all bind before the flip. The two K
+// ions then approach together, bind, and remain in their pockets on return.
+function pumpEvents(t){
+ const at=u=>t+u*PUMP_PERIOD/PERIOD;
+ return [
+  ...[0,1,2].map((slot,i)=>pumpEvent('Na',slot,t,at(.72+.17*i),at(1.06),at(1.44),at(1.44+.10*i),at(1.76+.10*i))),
+  ...[1,0].map((slot,i)=>pumpEvent('K',slot,at(1.96),at(2.65+.17*i),at(2.82),at(3.20),at(3.20+.16*i),at(3.84+.16*i)))
+ ];
+}
+function setPumpPhase(t,starts){
+ const phase=starts.find(a=>t>=a&&t<a+PUMP_PERIOD);setPump(phase!==undefined);
+ if(phase===undefined)return;
+ const p=(t-phase)*PERIOD/PUMP_PERIOD;
+ const pose=p<1.06?0:p<1.44?smooth((p-1.06)/.38):p<2.82?1:p<3.20?1-smooth((p-2.82)/.38):0;
+ setPumpPose(pose);
+}
+function closeGates(){for(const c of channels){c.gap=c.target=0;drawChannel(c);}flash.setAttribute('opacity',0);}
+const baselineNaIn=4,baselineKOut=3;
+function excess(type,side,baseline){return ions.filter(p=>p.type===type&&p.side===side).length-baseline;}
+function available(type,side){return ions.filter(p=>p.type===type&&p.side===side&&p.state==='free').length;}
+function canFire(){return !running&&available('Na','out')>=(modeSelected()==='chemical'?4:3)&&available('K','in')>=3;}
+// Maintenance is split into individual stages so FIRE never fast-forwards a
+// particle or starts a new leak sample during the spike. An existing stage
+// finishes naturally while stimulation proceeds, even if it spans the AP.
+function makePump(now,restore=false){
+ if(excess('Na','in',baselineNaIn)<3||excess('K','out',baselineKOut)<2||available('Na','in')<3||available('K','out')<2)return false;
+ idle={kind:'pump',start:now,events:pumpEvents(0),pumps:[0],duration:PUMP_PERIOD,restore,initialVoltage:voltage};
+ setVoltage(voltage,'Recovery to resting potential');
+ advanceEvents(idle,0);setPumpPhase(0,idle.pumps);return true;
+}
+function makeLeak(now){
+ let needNa=clamp(3-excess('Na','in',baselineNaIn),0,3),needK=clamp(2-excess('K','out',baselineKOut),0,2);
+ if(!needNa&&!needK)return makePump(now);
+ const quota=Math.random()<.5?1:2;
+ let nNa=0,nK=0;
+ for(let i=0;i<quota;i++){
+  const a=needNa>0&&available('Na','out')>nNa,b=needK>0&&available('K','in')>nK;
+  if(!a&&!b)break;
+  if(a&&(!b||Math.random()<.5)){nNa++;needNa--;}else{nK++;needK--;}
+ }
+ if(!nNa&&!nK)return false;
+ idle={kind:'leak',start:now,events:[...groupEvents('Na',nNa,leakNa,true,0,LEAK_PERIOD,2),...groupEvents('K',nK,leakK,false,0,LEAK_PERIOD,2)],pumps:[],duration:LEAK_PERIOD};
+ setVoltage(VREST,'Resting potential');advanceEvents(idle,0);return true;
+}
+function advanceIdle(now){
+ if(!idle)return;
+ const j=idle,t=clamp(now-j.start,0,j.duration);
+ advanceEvents(j,t);setPumpPhase(t,j.pumps);
+ // The voltage display represents gradual return toward rest, not a
+ // quantitative voltage calculated from the visible tracer counts.
+ // A maintenance cycle already underway must not override a new spike.
+ if(j.kind==='pump'&&!timeline&&!recoveryPending){
+  const f=clamp(t/j.duration,0,1);
+  const offset=j.initialVoltage-VREST;
+  const v=Math.abs(offset)>1e-6?VREST+offset*(1-smooth(f)):VREST-.6*Math.sin(Math.PI*f);
+  setVoltage(v,'Recovery to resting potential');
+ }
+ if(t>=j.duration-1e-8){
+  idle=null;setPump(false);mixing=32;
+  if(j.kind==='leak')maintenancePumpPending=true;
+  else maintenancePumpPending=true;
+  nextLeak=now+leakGap();
+  if(!timeline&&!recoveryPending)setVoltage(VREST,'Resting potential');
+ }
+}
+function scheduleMaintenance(now){
+ if(timeline||idle)return false;
+ if(recoveryPending||maintenancePumpPending){
+  if(makePump(now,recoveryPending)){recoveryPending=false;maintenancePumpPending=false;return true;}
+  // No valid full 3:2 turnover remains; allow the resting sample to restore
+  // the illustrative particle pool before the next full turnover.
+  recoveryPending=false;maintenancePumpPending=false;
+  setVoltage(VREST,'Resting potential');
+ }
+ if(now>=nextLeak-1e-9){if(makeLeak(now))return true;nextLeak=now+leakGap();}
+ return false;
+}
+function setGate(i){for(let k=0;k<3;k++){const c=channels[k];c.gap=c.target=(k===i)?(k===2?ionRadius.K:ionRadius.Na)+.65:0;drawChannel(c);}}
+function drawLigand(f,from={x:ligand.home[0],y:ligand.home[1]}){ligand.x=lerp(from.x,channels[0].x-47,f);ligand.y=lerp(from.y,261,f);ligand.docked=f===1;ligand.moving=f>0&&f<1;}
+function advanceLigandRelease(now){
+ if(!ligandRelease)return;
+ const r=ligandRelease,f=smooth(clamp((now-r.start)/.30,0,1));
+ ligand.x=lerp(r.from.x,ligand.home[0],f);ligand.y=lerp(r.from.y,ligand.home[1],f);ligand.docked=false;ligand.moving=f<1;
+ if(f>=1)ligandRelease=null;
+}
+function start(){
+ if(running||!canFire())return;
+ // Do not complete or reset an active maintenance stage on a click.
+ const mode=modeSelected(),chem=mode==='chemical',ligandFrom={x:ligand.x,y:ligand.y};
+ if(chem)ligandRelease=null;
+ running=true;mixing=0;
+ stimSwitch.disabled=speedSwitch.disabled=play.disabled=reset.disabled=true;playText.textContent='FIRING';
+ const dock=.28,triggerEnd=chem?.88:.30,naEnd=chem?2.18:1.85,kEnd=3.60;
+ const trigger=chem?groupEvents('Na',1,channels[0].x,true,dock,triggerEnd):[];
+ const sodium=groupEvents('Na',3,channels[1].x,true,triggerEnd,naEnd);
+ const potassium=groupEvents('K',3,channels[2].x,false,naEnd,kEnd);
+ timeline={mode,start:simNow,duration:PERIOD,dock,triggerEnd,naEnd,kEnd,trigger,sodium,potassium,ligandFrom,events:[...trigger,...sodium,...potassium]};
+ advanceTimeline(simNow);
+}
+function progress(group){return group.length?group.reduce((sum,q)=>sum+q.crossing,0)/group.length:0;}
+function advanceTimeline(now){
+ if(!timeline)return;const j=timeline,t=clamp(now-j.start,0,PERIOD),chem=j.mode==='chemical';
+ advanceEvents(j,t);
+ // The ligand leaves its receptor when the trigger ion finishes crossing.
+ // Return it from the exact docking coordinate even if a frame is skipped.
+ if(chem&&t>=j.triggerEnd&&!j.ligandReleased){
+  j.ligandReleased=true;
+  drawLigand(1);
+  ligandRelease={start:j.start+j.triggerEnd,from:{x:ligand.x,y:ligand.y}};
+  ligand.docked=false;ligand.moving=true;
+  advanceLigandRelease(now);
+ }
+ if(chem&&t<j.dock){drawLigand(smooth(t/j.dock),j.ligandFrom);setGate(-1);setVoltage(VREST,'Stimulation / initial depolarization');}
+ else if(t<j.triggerEnd){
+  if(chem){drawLigand(1);setGate(0);setVoltage(lerp(VREST,VTHRESH,progress(j.trigger)),'Stimulation / initial depolarization');}
+  else {setGate(-1);setVoltage(lerp(VREST,VTHRESH,t/j.triggerEnd),'Stimulation / initial depolarization');}
+ }else if(t<j.naEnd){
+  setGate(1);const f=progress(j.sodium);setVoltage(lerp(VTHRESH,VPEAK,f),f===0?'Threshold':'Depolarization');
+ }else if(t<j.kEnd){
+  setGate(2);const v=lerp(VPEAK,VTROUGH,progress(j.potassium));setVoltage(v,v<VREST?'Hyperpolarization':'Repolarization');
+ }else{setGate(-1);setVoltage(lerp(VTROUGH,VREST-RECOVERY_OFFSET,(t-j.kEnd)/(PERIOD-j.kEnd)),'Recovery to resting potential');}
+ flash.setAttribute('opacity',!chem&&t<j.triggerEnd?1:0);
+ if(t>=PERIOD-1e-8){
+  timeline=null;setGate(-1);setVoltage(VREST-RECOVERY_OFFSET,'Recovery to resting potential');mixing=32;recoveryPending=true;
+  running=false;stimSwitch.disabled=speedSwitch.disabled=reset.disabled=play.disabled=false;playText.textContent='FIRE';
+
+ }
+}
+// Free diffusion, collision and mixing use wall-clock seconds in BOTH modes.
+// A moving approach tracer can push suspended particles, but the selected
+// tracer follows its planned route into the pore so it cannot get stuck.
+function guidedContact(a,b){
+ let dx=b.x-a.x,dy=b.y-a.y,D=a.r+b.r,d=Math.hypot(dx,dy);
+ if(d>=D)return;if(d<.001){dx=1;dy=0;d=1;}
+ const nx=dx/d,ny=dy/d,over=D-d+.02;
+ b.x+=nx*over;b.y+=ny*over;
+ b.vx+=nx*Math.min(120,over*6);b.vy+=ny*Math.min(120,over*6);
+}
+function physicsFree(dt){
+ const free=ions.filter(p=>p.state==='free'),guided=ions.filter(p=>p.state==='approach');
+ if(mixing>0||!timeline){for(const side of ['out','in'])redistribute(free.filter(p=>p.side===side),dt,mixing>0?Math.min(1,mixing/5):.20);mixing=Math.max(0,mixing-dt);}
+ for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++)if(free[i].side===free[j].side)spread(free[i],free[j],dt);
+ for(const p of free){p.burst=Math.max(0,p.burst-dt);const drag=Math.exp(-dt*.85);p.vx=p.vx*drag+rand(-1,1)*5*Math.sqrt(dt);p.vy=p.vy*drag+rand(-1,1)*5*Math.sqrt(dt);const speed=Math.hypot(p.vx,p.vy);if(speed>480){p.vx*=480/speed;p.vy*=480/speed;}p.x+=p.vx*dt;p.y+=p.vy*dt;walls(p);}
+ for(let pass=0;pass<2;pass++){
+  for(const a of guided)for(const b of free)if(a.side===b.side)guidedContact(a,b);
+  for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++)if(free[i].side===free[j].side)collide(free[i],free[j]);
+  for(const p of free)walls(p);
+ }
+}
+function advanceSimulation(dt){
+ const target=simNow+dt;
+ // Both independent stages are advanced chronologically. New maintenance
+ // stages cannot begin during the AP; existing ones never jump to the end.
+ while(simNow<target-1e-9){
+  scheduleMaintenance(simNow);
+  let end=target;
+  if(timeline)end=Math.min(end,timeline.start+timeline.duration);
+  if(idle)end=Math.min(end,idle.start+idle.duration);
+  if(!timeline&&!idle)end=Math.min(end,nextLeak);
+  if(end<=simNow+1e-10)end=Math.min(target,simNow+1e-7);
+  simNow=end;
+  if(idle)advanceIdle(simNow);
+  if(timeline)advanceTimeline(simNow);
+  scheduleMaintenance(simNow);
+  advanceLigandRelease(simNow);
+ }
+}
+function frame(now){
+ const elapsed=lastFrame===null?0:clamp(now-lastFrame,0,100);lastFrame=now;
+ deferDraw=true;
+ // Only targeted transport changes speed. Suspended particles drift at the
+ // same pace in both modes, including when the maintenance clock is fast.
+ const freeElapsed=Math.min(elapsed,40)/1000,steps=Math.max(1,Math.ceil(freeElapsed/.01));
+ if(freeElapsed)for(let i=0;i<steps;i++)physicsFree(freeElapsed/steps);
+ if(elapsed)advanceSimulation(elapsed/timeScale());
+ deferDraw=false;for(const c of channels)drawChannel(c);setVoltage(voltage,currentPhase);setPumpPose(pump.pose);
+ for(const p of ions){if(p.state==='free')walls(p);else{p.x=clamp(p.x,R+1,1100-R-1);p.y=clamp(p.y,R+1,650-R-1);}p.g.setAttribute('transform',`translate(${p.x} ${p.y})`);}
+ const jitter=ligand.moving||ligand.docked?0:1.4;ligandG.setAttribute('transform',`translate(${ligand.x+jitter*Math.sin(now/1800)} ${ligand.y+jitter*Math.cos(now/2200)})`);
+ pumpPulse.setAttribute('opacity',pump.active?1:.5);
+ requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{lastFrame=null;});
+play.addEventListener('click',start);
+reset.addEventListener('click',()=>{if(running)return;idle=null;timeline=null;recoveryPending=maintenancePumpPending=false;ligandRelease=null;nextLeak=simNow+leakGap();populate();mixing=0;setPump(false);closeGates();drawLigand(0);setVoltage(VREST,'Resting potential');});
+closeGates();setVoltage(VREST,'Resting potential');requestAnimationFrame(frame);
+</script>
+</body>
+</html>
