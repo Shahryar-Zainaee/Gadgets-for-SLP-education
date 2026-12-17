@@ -1,1 +1,1727 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="light">
+<!--
+CSD 532 Interactive Syllabus
+Copyright (c) 2026 Shahryar Zainaee
 
+The HTML, CSS, and JavaScript code contained in this file is licensed under
+the MIT License. See https://opensource.org/license/mit.
+
+Unless otherwise indicated, the original instructional content and syllabus
+materials created by Shahryar Zainaee are © 2026 Shahryar Zainaee. Official
+University of North Dakota policies, resources, trademarks, and other
+third-party materials included or referenced in this document remain the
+property of their respective owners.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive syllabus for CSD 532 — Aphasia">
+<title>CSD 532: Aphasia — Syllabus</title>
+<style>
+    :root {
+      --tangerine: #C34E0B;
+      --tangerine-dark: #A33B05;
+      --tangerine-deep: #592100;
+      --und-white: #FFFFFF;
+      --und-black: #111111;
+      --und-gray: #C4B0A1;
+      --focus-color: #FFD0A1;
+
+      --bg: #FBF3EC;
+      --bg-elevated: #FFF9F4;
+      --panel: rgba(255, 255, 255, .94);
+      --panel-solid: #FFFFFF;
+      --text: #2D211A;
+      --muted: #6F5B4F;
+      --border: #EBD9CC;
+      --border-strong: #D8BFAF;
+      --accent: #C34E0B;
+      --accent-dark: #A33B05;
+      --accent-deep: #692705;
+      --soft: #FFF0E3;
+      --soft-strong: #FFE1C8;
+      --success: #A33B05;
+      --danger: #A51D2D;
+      --warning: #FFD0A1;
+      --shadow-sm: 0 6px 18px rgba(91, 47, 23, .06);
+      --shadow: 0 18px 46px rgba(91, 47, 23, .10);
+      --shadow-lg: 0 28px 70px rgba(83, 40, 16, .16);
+      --radius-sm: .75rem;
+      --radius: 1rem;
+      --radius-lg: 1.5rem;
+      --topbar-height: 74px;
+      --content-width: 1320px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #19120E;
+      --bg-elevated: #211710;
+      --panel: rgba(43, 29, 21, .94);
+      --panel-solid: #2B1D15;
+      --text: #FFF6EF;
+      --muted: #E2C7B5;
+      --border: #50392D;
+      --border-strong: #725446;
+      --accent: #FFAA68;
+      --accent-dark: #FFC18F;
+      --accent-deep: #FFD5B3;
+      --soft: #3C2418;
+      --soft-strong: #57321F;
+      --success: #69DF99;
+      --danger: #FF97A2;
+      --warning: #FFD0A1;
+      --shadow-sm: 0 8px 22px rgba(0, 0, 0, .20);
+      --shadow: 0 20px 50px rgba(0, 0, 0, .32);
+      --shadow-lg: 0 30px 80px rgba(0, 0, 0, .40);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--topbar-height) + 1rem);
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% -10%, rgba(195, 78, 11, .13), transparent 28rem),
+        linear-gradient(180deg, var(--bg-elevated) 0, var(--bg) 28rem);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.68;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(195, 78, 11, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(195, 78, 11, .045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, #000, transparent 45rem);
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-thickness: .08em;
+      text-underline-offset: .14em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--accent-deep);
+    }
+
+    button,
+    input,
+    select {
+      max-width: 100%;
+      font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    select {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus-color);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem;
+      width: 100%;
+      min-height: var(--topbar-height);
+      padding: .7rem clamp(.8rem, 2vw, 1.35rem);
+      background: color-mix(in srgb, var(--panel-solid) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(83, 40, 16, .08);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--tangerine), #FFB16F 50%, var(--tangerine));
+    }
+
+    .brand {
+      flex: 1 1 310px;
+      min-width: 0;
+      margin-right: auto;
+      color: var(--accent-deep);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      min-height: 42px;
+      border: 1px solid var(--border);
+      background: var(--panel-solid);
+      color: var(--text);
+      border-radius: 999px;
+      padding: .52rem .85rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--accent-deep);
+      box-shadow: 0 10px 24px rgba(195, 78, 11, .14);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .progress-wrap {
+      flex: 0 1 136px;
+      width: 136px;
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--tangerine), #FFB16F);
+      transition: width .15s ease;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      padding: clamp(3.2rem, 8vw, 6.6rem) clamp(1rem, 5vw, 5rem) clamp(3rem, 6vw, 5rem);
+      overflow: hidden;
+      color: var(--und-white);
+      background:
+        radial-gradient(circle at 90% 16%, rgba(255, 255, 255, .17), transparent 19rem),
+        radial-gradient(circle at 72% 120%, rgba(0, 0, 0, .24), transparent 28rem),
+        linear-gradient(135deg, #823002 0%, #B34306 45%, #C34E0B 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .hero::before {
+      width: 34rem;
+      height: 34rem;
+      top: -22rem;
+      right: -7rem;
+      box-shadow: 0 0 0 4rem rgba(255, 255, 255, .035), 0 0 0 8rem rgba(255, 255, 255, .025);
+    }
+
+    .hero::after {
+      width: 17rem;
+      height: 17rem;
+      bottom: -11rem;
+      left: 7%;
+      box-shadow: 0 0 0 3rem rgba(255, 255, 255, .03);
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .42rem .7rem;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      max-width: 950px;
+      margin: .9rem 0 1.4rem;
+      font-size: clamp(2.25rem, 6.4vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.08rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    .info-card {
+      min-width: 0;
+      min-height: 106px;
+      padding: 1rem 1.05rem;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 1rem;
+      background: rgba(82, 29, 4, .46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 16px 32px rgba(0, 0, 0, .12);
+      overflow-wrap: anywhere;
+      backdrop-filter: blur(12px);
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      background: rgba(82, 29, 4, .58);
+    }
+
+    .info-card small {
+      display: block;
+      margin-bottom: .32rem;
+      color: rgba(255, 255, 255, .72);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .info-card strong {
+      display: block;
+      line-height: 1.35;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+      gap: clamp(1rem, 2.8vw, 2rem);
+      width: 100%;
+      max-width: var(--content-width);
+      margin: -1.4rem auto 0;
+      padding: 0 clamp(.8rem, 2.5vw, 1.5rem) 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-height) + 1rem);
+      align-self: start;
+      min-width: 0;
+      max-height: calc(100vh - var(--topbar-height) - 2rem);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: .85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .sidebar::before {
+      content: "Course navigation";
+      display: block;
+      margin: .2rem .35rem .75rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: .8rem;
+      padding: .72rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: inset 0 1px 2px rgba(83, 40, 16, .04);
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .search::placeholder {
+      color: var(--muted);
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      background: var(--panel-solid);
+      box-shadow: 0 0 0 4px rgba(195, 78, 11, .11);
+      outline: 0;
+    }
+
+    .nav-links {
+      display: grid;
+      gap: .2rem;
+    }
+
+    .nav-links a {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      align-items: start;
+      gap: .55rem;
+      min-width: 0;
+      padding: .58rem .62rem;
+      border-radius: .72rem;
+      color: var(--text);
+      font-size: .9rem;
+      line-height: 1.35;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: background .16s ease, color .16s ease, transform .16s ease;
+    }
+
+    .nav-links a span {
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: .5rem;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover {
+      transform: translateX(2px);
+      background: var(--soft);
+      color: var(--accent-deep);
+    }
+
+    .nav-links a.active {
+      background: linear-gradient(135deg, var(--soft), var(--soft-strong));
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .nav-links a.active span {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric,
+    .tool-card,
+    .syllabus-section {
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+
+    .metric {
+      position: relative;
+      min-height: 118px;
+      padding: 1.1rem 1.15rem 1rem;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--tangerine), #FFB16F);
+    }
+
+    .metric::after {
+      content: "";
+      position: absolute;
+      width: 7rem;
+      height: 7rem;
+      right: -3.3rem;
+      bottom: -4.2rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 50%;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--accent-deep);
+      font-size: clamp(1.08rem, 2.1vw, 1.38rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .metric small {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .syllabus-section {
+      margin-bottom: .85rem;
+      overflow: hidden;
+      border-radius: var(--radius);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .syllabus-section:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 32px rgba(91, 47, 23, .10);
+    }
+
+    .section-toggle {
+      display: grid;
+      grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .85rem;
+      width: 100%;
+      min-height: 68px;
+      padding: .95rem 1.05rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .section-toggle:hover {
+      background: linear-gradient(90deg, var(--soft), transparent 78%);
+    }
+
+    .section-number {
+      display: grid;
+      place-items: center;
+      width: 2.45rem;
+      height: 2.45rem;
+      border-radius: .8rem;
+      background: linear-gradient(135deg, var(--tangerine), var(--tangerine-dark));
+      color: var(--und-white);
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(195, 78, 11, .22);
+    }
+
+    .section-title {
+      min-width: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -.012em;
+      overflow-wrap: anywhere;
+    }
+
+    .chevron {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--accent-dark);
+      font-size: 1.12rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .section-toggle[aria-expanded="false"] .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-toggle[aria-expanded="true"] {
+      background: linear-gradient(90deg, var(--soft), transparent 82%);
+    }
+
+    .section-toggle[aria-expanded="true"] .chevron {
+      background: var(--soft-strong);
+    }
+
+    .section-content {
+      min-width: 0;
+      padding: .15rem 1.45rem 1.45rem 4.55rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      animation: contentReveal .22s ease;
+    }
+
+    @keyframes contentReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-content p {
+      margin: .68rem 0;
+    }
+
+    .section-content ol {
+      padding-left: 1.35rem;
+    }
+
+    .section-content li {
+      margin: .38rem 0;
+      padding-left: .22rem;
+    }
+
+    .section-content h3 {
+      margin: 1.55rem 0 .5rem;
+      padding-top: .3rem;
+      color: var(--accent-deep);
+      line-height: 1.38;
+      letter-spacing: -.01em;
+    }
+
+    .section-content h3:first-child {
+      margin-top: .55rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .tool-card {
+      padding: 1rem;
+      border-radius: var(--radius);
+    }
+
+    .tool-card h2 {
+      margin: .1rem 0 .8rem;
+      font-size: 1.15rem;
+    }
+
+    .grade-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(86px, 110px);
+      align-items: center;
+      gap: .7rem;
+      margin: .45rem 0;
+    }
+
+    .grade-row input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: .55rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: .7rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .result {
+      margin-top: .8rem;
+      padding: .9rem;
+      border-left: 5px solid var(--tangerine);
+      border-radius: .6rem;
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .notice {
+      position: relative;
+      margin-top: 1.15rem;
+      padding: 1.15rem 1.2rem 1.15rem 1.35rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--panel), var(--soft));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--tangerine), var(--tangerine-dark));
+    }
+
+    footer {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: .9rem clamp(.8rem, 2.5vw, 1.5rem) 3.2rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: right;
+    }
+
+    mark {
+      background: var(--focus-color);
+      color: var(--und-black);
+    }
+
+    .read-aloud-status {
+      flex: 1 1 100%;
+      min-height: 1.4em;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    mark.search-highlight {
+      background: #FFD16C;
+      color: #000000;
+      padding: 0 .08em;
+      border-radius: .12em;
+    }
+
+    @media screen and (max-width: 1120px) {
+      .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .layout {
+        grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      :root {
+        --topbar-height: 0px;
+      }
+
+      .topbar {
+        position: relative;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: -1rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .nav-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      body {
+        font-size: 15.5px;
+      }
+
+      .topbar {
+        align-items: stretch;
+        gap: .45rem;
+      }
+
+      .brand {
+        flex-basis: 100%;
+        padding-bottom: .2rem;
+      }
+
+      .progress-wrap {
+        display: none;
+      }
+
+      .icon-btn {
+        flex: 1 1 calc(50% - .45rem);
+        border-radius: .8rem;
+      }
+
+      .hero {
+        padding: 2.7rem 1rem 2.5rem;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 12vw, 3.25rem);
+      }
+
+      .info-grid,
+      .quick-grid,
+      .nav-links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .info-card {
+        min-height: 0;
+      }
+
+      .layout {
+        padding-inline: .65rem;
+      }
+
+      .section-toggle {
+        grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+        gap: .65rem;
+        padding: .82rem;
+      }
+
+      .section-number {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: .7rem;
+      }
+
+      .section-content {
+        padding: .05rem .95rem 1.1rem;
+      }
+
+      .grade-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .3rem;
+      }
+
+      footer {
+        text-align: left;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .layout {
+        padding-inline: .5rem;
+      }
+
+      .icon-btn {
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .kicker {
+        font-size: .68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    
+  
+    /* Progressive enhancement, readable tables, and small-screen layouts. */
+    .topbar { background: var(--panel-solid); background: color-mix(in srgb, var(--panel-solid) 94%, transparent); }
+    .nav-links a.active span { background: var(--tangerine-dark); color: #fff; }
+    [data-theme="dark"] .nav-links a.active span { background: #ffc18f; color: #32180b; }
+    .section-heading { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; }
+    .skip-link { position: absolute; left: .7rem; top: .5rem; z-index: 100; padding: .75rem; background: var(--panel-solid); transform: translateY(-180%); }
+    .skip-link:focus { transform: none; }
+    .table-wrap { max-width: 100%; overflow-x: auto; margin: .85rem 0 1rem; border: 1px solid var(--border); border-radius: .75rem; }
+    .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.5; }
+    th, td { padding: .72rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); overflow-wrap: break-word; word-break: normal; }
+    thead th { background: var(--soft-strong); color: var(--accent-deep); font-weight: 750; }
+    tbody th { font-weight: 700; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.module-row th { background: var(--soft); color: var(--accent-deep); font-weight: 750; }
+    tr.break-row td { color: var(--muted); font-style: italic; }
+    .schedule-table th:first-child, .schedule-table td:first-child { width: 4.5rem; }
+    .schedule-table th:nth-child(2), .schedule-table td:nth-child(2) { width: 6rem; }
+    .schedule-table td:nth-child(4), .schedule-table td:nth-child(5) { white-space: normal; }
+    .fine-print { font-size: .9rem; color: var(--muted); }
+    .no-js .js-only { display: none !important; }
+    .no-js .section-content { display: block !important; }
+    .no-js .chevron { display: none; }
+    .no-js .section-toggle { cursor: default; }
+    .read-aloud-status:empty { display: none; }
+    .search-status { color: var(--muted); font-size: .85rem; margin: -.4rem 0 .6rem; }
+    .search-status:empty { display: none; }
+    .focus-note { border-left: 4px solid var(--accent); background: var(--soft); border-radius: .4rem; padding: .65rem .85rem; }
+    .section-content ul { padding-left: 1.35rem; }
+    .section-content h4 { margin: 1.1rem 0 .3rem; color: var(--accent-deep); }
+    #course-schedule .fallback { display: table-row-group; }
+    .js #course-schedule .fallback { display: none; }
+    .js #course-schedule.schedule-fallback .fallback { display: table-row-group; }
+    @media screen and (max-width: 820px) {
+      .section-content { padding-left: 1.2rem; }
+      .topbar { backdrop-filter: none; }
+    }
+    @media screen and (max-width: 600px) {
+      .section-content { padding-left: .95rem; }
+      th, td { padding: .58rem .55rem; }
+    }
+    
+
+    /* Table layout: keep short columns legible and reserve space for content. */
+    .table-wrap { border-color: var(--border); }
+    .table-wrap:focus-visible { outline-offset: 2px; }
+    table th, table td { word-break: normal; overflow-wrap: break-word; hyphens: none; }
+    table thead th { line-height: 1.35; overflow-wrap: normal; }
+    table tbody tr:not(.module-row):not(.break-row):nth-child(even) { background: var(--bg-elevated); }
+    .objective-table, .schedule-table { table-layout: fixed; min-width: 0; }
+    .objective-table thead th:nth-child(1) { width: 8%; white-space: nowrap; }
+    .objective-table thead th:nth-child(2) { width: 51%; }
+    .objective-table thead th:nth-child(3) { width: 18%; }
+    .objective-table thead th:nth-child(4) { width: 23%; }
+    .objective-table :is(th,td):nth-child(1) { text-align: center; white-space: nowrap; }
+    .objective-table tbody td:nth-child(3) { white-space: nowrap; font-weight: 600; }
+    .schedule-table thead th:nth-child(1) { width: 11%; }
+    .schedule-table thead th:nth-child(2) { width: 11%; }
+    .schedule-table thead th:nth-child(3) { width: 42%; }
+    .schedule-table thead th:nth-child(4) { width: 19%; }
+    .schedule-table thead th:nth-child(5) { width: 17%; }
+    .schedule-table tbody td:nth-child(1),
+    .schedule-table tbody td:nth-child(2) { width: auto; }
+    .schedule-table tbody td:nth-child(1) { text-align: center; }
+    .schedule-table tbody td:nth-child(2) { white-space: nowrap; }
+    .objective-table td, .objective-table th,
+    .schedule-table td, .schedule-table th { padding: .65rem .72rem; }
+
+    /* Present multi-column tables as labeled rows when the display is narrow. */
+    @media screen and (max-width: 1050px) {
+      .objective-table, .schedule-table { display: block; width: 100%; min-width: 0; }
+      .objective-table thead, .schedule-table thead {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+        white-space: nowrap; border: 0;
+      }
+      .objective-table tbody, .schedule-table tbody,
+      .objective-table tr, .schedule-table tr { display: block; width: 100%; }
+      .objective-table tr, .schedule-table tr {
+        border-bottom: 1px solid var(--border); padding: .65rem .7rem;
+      }
+      .objective-table tr:last-child, .schedule-table tr:last-child { border-bottom: 0; }
+      .objective-table td, .schedule-table td, .schedule-table th {
+        display: grid; grid-template-columns: minmax(6rem, 26%) minmax(0, 1fr);
+        align-items: start; gap: .65rem; width: auto !important;
+        border: 0; padding: .23rem .25rem; white-space: normal !important;
+        text-align: left !important; overflow-wrap: break-word;
+      }
+      .objective-table td::before, .schedule-table td::before {
+        content: attr(data-label); color: var(--muted); font-weight: 700;
+        font-size: .84rem; line-height: 1.4; overflow-wrap: break-word;
+      }
+      .schedule-table .module-row { background: var(--soft); }
+      .schedule-table .module-row th { display: block; padding: .25rem; }
+      .objective-table tr td:nth-child(2),
+      .schedule-table tr td:nth-child(3) { font-weight: 600; }
+      html:not(.js) #course-schedule .fallback,
+      .js #course-schedule.schedule-fallback .fallback { display: block; }
+    }
+    @media screen and (max-width: 420px) {
+      .objective-table td, .schedule-table td {
+        grid-template-columns: minmax(5.2rem, 33%) minmax(0,1fr);
+        gap: .5rem; padding-inline: 0;
+      }
+      .objective-table tr, .schedule-table tr { padding-inline: .55rem; }
+    }
+
+    /* PRINT: US Letter, portrait. All content is shown, independent of search,
+       collapsed sections and current theme. No interactive controls are printed. */
+    @page { size: letter portrait; margin: 0.62in 0.65in 0.65in; }
+    @media print {
+      :root, [data-theme="dark"] {
+        --text:#171717; --muted:#424242; --accent:#a33b05;
+        --accent-dark:#8a3507; --accent-deep:#622a09;
+        --soft:#f8f3ef; --soft-strong:#f4e5da; --border:#c9c9c9;
+        --border-strong:#a5a5a5; --panel:#fff; --panel-solid:#fff;
+        --bg:#fff; --bg-elevated:#fff; --topbar-height:0px;
+      }
+      html { color-scheme: light; scroll-padding-top: 0; }
+      html, body { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0 !important; overflow: visible !important; background: #fff !important; color: #171717 !important; }
+      body { font: 10.5pt/1.45 Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; filter: none !important; }
+      body::before, .topbar, .sidebar, .tools-grid, .skip-link, .search-status,
+      .chevron, .hero::before, .hero::after, .metric::before, .metric::after,
+      .notice::before { display: none !important; }
+      .hero { display: block; padding: 0 0 9pt !important; margin: 0 0 12pt;
+        overflow: visible; color: #171717 !important; background: #fff !important;
+        border: 0; border-bottom: 2pt solid #c34e0b; break-inside: avoid; page-break-inside: avoid; }
+      .hero-inner { max-width: none; width: auto; }
+      .kicker { display: block; color: #555; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 9pt; letter-spacing: .02em; }
+      .hero h1 { color: #622a09; font-size: 24pt; letter-spacing: -.025em; font-weight: 800; margin: 4pt 0 9pt; line-height: 1.1; }
+      .info-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: 5pt; }
+      .info-card { min-height: 0; padding: 5pt 7pt; border: 1px solid #ccc; border-radius: 3pt;
+        background: #fff !important; color: #171717 !important; font-size: 9.5pt; }
+      .info-card small { color: #555 !important; font-size: 8pt; margin-bottom: 2pt; }
+      .info-card strong, .info-card a { color: #171717 !important; overflow-wrap: break-word; }
+      .layout, main { display: block; min-width: 0; max-width: none; width: auto; margin: 0 !important; padding: 0 !important; position: static; overflow: visible; }
+      .quick-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5pt; margin: 0 0 12pt; break-inside: avoid; page-break-inside: avoid; }
+      .metric { min-height: 0; overflow: visible; padding: 6pt; border: 1px solid #ccc; border-radius: 3pt; background: #fff !important; }
+      .metric strong { font-size: 10pt; line-height: 1.25; margin: 0 0 2pt; color: #622a09; }
+      .metric small { font-size: 9pt; color: #444; }
+      .syllabus-section, .syllabus-section.hidden {
+        display: block !important; background: #fff !important; border: 0; border-radius: 0;
+        overflow: visible !important; margin: 0 0 10pt; padding: 0; break-inside: auto; page-break-inside: auto;
+      }
+      .section-heading { break-after: avoid; page-break-after: avoid; margin: 10pt 0 5pt; padding: 0 0 3pt; border-bottom: 1pt solid #d5b49c; }
+      .section-toggle, .section-toggle[aria-expanded] {
+        display: block !important; text-align: left; min-height: 0; padding: 0;
+        background: transparent !important; color: #171717 !important; line-height: 1.25;
+      }
+      .section-number { display: inline; width: auto; height: auto; padding: 0; border: none; border-radius: 0; margin-right: 5pt; background: transparent !important; color: #a33b05; font-size: 12pt; }
+      .section-title { display: inline; font-size: 13pt; font-weight: 750; letter-spacing: 0; color: #171717; }
+      .section-content, .section-content.hidden {
+        display: block !important; padding: 0 !important; overflow: visible !important; color: #171717 !important;
+        break-inside: auto; page-break-inside: auto; overflow-wrap: break-word;
+      }
+      .section-content p { margin: 4pt 0 6pt; orphans: 3; widows: 3; }
+      .section-content h3, .section-content h4 { color: #622a09; margin: 9pt 0 4pt; padding: 0;
+        font-size: 11.5pt; line-height: 1.3; break-after: avoid; page-break-after: avoid; }
+      .section-content ul, .section-content ol { margin: 4pt 0 6pt; padding-left: 16pt; }
+      .section-content li { margin: 2pt 0; padding: 0; orphans: 2; widows: 2; }
+      .fine-print { font-size: 9.5pt; }
+      .table-wrap { display: block; overflow: visible !important; border: 0 !important; border-radius: 0; margin: 6pt 0 9pt; break-inside: auto; page-break-inside: auto; }
+      table, .objective-table, .schedule-table { display: table !important; width: 100% !important; min-width: 0 !important; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.5pt; line-height: 1.35; }
+      table:not(.objective-table):not(.schedule-table) { table-layout: auto; }
+      table thead, .objective-table thead, .schedule-table thead { display: table-header-group !important; position: static; width: auto; height: auto; clip: auto; clip-path: none; white-space: normal; overflow: visible; }
+      table tbody, .objective-table tbody, .schedule-table tbody { display: table-row-group; width: auto; }
+      table tr, .objective-table tr, .schedule-table tr { display: table-row !important; width: auto; padding: 0; break-inside: avoid; page-break-inside: avoid; }
+      table th, table td, .objective-table th, .objective-table td, .schedule-table th, .schedule-table td {
+        display: table-cell !important; vertical-align: top; padding: 4pt 5pt; border: .5pt solid #c9c9c9 !important;
+        white-space: normal; overflow-wrap: break-word; word-break: normal; color: #171717; font-weight: normal;
+      }
+      table thead th { font-weight: 700 !important; background: #f4e5da !important; color: #622a09 !important; overflow-wrap: normal; }
+      .objective-table thead th:nth-child(1) { width: 8%; white-space: nowrap; }
+      .objective-table thead th:nth-child(2) { width: 51%; }
+      .objective-table thead th:nth-child(3) { width: 18%; }
+      .objective-table thead th:nth-child(4) { width: 23%; }
+      .schedule-table thead th:nth-child(1) { width: 10%; }
+      .schedule-table thead th:nth-child(2) { width: 12%; }
+      .schedule-table thead th:nth-child(3) { width: 42%; }
+      .schedule-table thead th:nth-child(4) { width: 19%; }
+      .schedule-table thead th:nth-child(5) { width: 17%; }
+      .objective-table td::before, .schedule-table td::before, .schedule-table th::before { content: none !important; display: none !important; }
+      .module-row, .module-row th { background: #f8f3ef !important; color: #622a09 !important; font-weight: 700 !important; break-after: avoid; page-break-after: avoid; }
+      .js #course-schedule:not(.schedule-fallback) .fallback { display: none !important; }
+      .js #course-schedule.schedule-fallback #schedule-body { display: none !important; }
+      mark.search-highlight { background: transparent !important; color: inherit !important; padding: 0; }
+      a { color: #585858 !important; text-decoration: underline; overflow-wrap: anywhere; }
+      .notice { margin: 8pt 0 0; padding: 6pt 8pt; border: 1px solid #ccc; border-radius: 0; background: #fff !important; overflow: visible; break-inside: avoid; page-break-inside: avoid; }
+      footer { padding: 5pt 0 0; margin: 5pt 0 0; text-align: right; border-top: 1px solid #ccc; font-size: 9pt; color: #555; }
+    }
+
+    /* Course-banner quotation: title-sized type and a hanging indent. */
+    .hero-quote {
+      box-sizing: border-box;
+      max-width: 950px;
+      width: 100%;
+      margin: 0;
+      padding: 0 0 0 1.42em;
+      text-indent: -.42em;
+      color: #fff;
+      font-size: 1.00rem;
+      font-size: clamp(1.00rem, 3.00vw, 2.50rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -.015em;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    @media screen and (max-width: 600px) {
+      .hero-quote { font-size: clamp(1.00rem, 9vw, 2.00rem); }
+    }
+    @media print {
+      .hero-quote {
+        max-width: none;
+        margin: 0 0 20pt;
+        color: #444 !important;
+        font-size: 18pt;
+        line-height: 1.15;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+</style>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to syllabus content</a>
+<header class="topbar">
+    <div class="brand">CSD 532 Aphasia</div>
+    <div aria-hidden="true" class="progress-wrap js-only"><div class="progress-bar" id="progressBar"></div></div>
+    <button class="icon-btn js-only" id="expandAll" type="button">Expand all</button>
+    <button aria-label="Toggle dark mode" aria-pressed="false" class="icon-btn js-only" id="themeToggle" type="button">◐</button>
+    <button class="icon-btn js-only" id="printBtn" type="button">Print</button>
+    <button class="icon-btn js-only" id="readSelectionBtn" type="button">Read selected text</button>
+    <button class="icon-btn hidden js-only" id="pauseResumeBtn" type="button">Pause</button>
+    <button class="icon-btn hidden js-only" id="stopReadingBtn" type="button">Stop</button>
+    <div aria-live="polite" class="read-aloud-status" id="readAloudStatus"></div>
+</header>
+<section class="hero" aria-labelledby="course-title">
+    <div class="hero-inner">
+        <div class="kicker">University of North Dakota <span id="termLabel">• Current term: see Blackboard</span></div>
+        <h1 id="course-title">CSD 532: Aphasia</h1>
+        <blockquote class="hero-quote">“you know, sometimes long for my, well, how I used to be before. I was fun then, you know.”</blockquote>
+        <div class="info-grid">
+            <div class="info-card"><small>Instructor</small><strong>Shahryar Zainaee, Ph.D.</strong></div>
+            <div class="info-card"><small>Meeting</small><strong id="meetingLabel">See Blackboard</strong></div>
+            <div class="info-card"><small>Location</small><strong id="locationLabel">See Blackboard</strong></div>
+            <div class="info-card"><small>Email</small><strong><a href="mailto:Shahryar.zainaee@und.edu" style="color:white">Send email to instructor</a></strong></div>
+            <div class="info-card"><small>Office hours</small><strong id="officeHoursLabel">See Blackboard</strong></div>
+        </div>
+    </div>
+</section>
+<div class="layout">
+    <aside class="sidebar">
+        <input aria-label="Search syllabus" class="search js-only" id="sectionSearch" placeholder="Search in syllabus…" type="search">
+        <div class="search-status js-only" role="status" id="searchStatus"></div>
+        <nav aria-label="Syllabus sections" class="nav-links"><a data-nav="section-1" href="#section-1"><span aria-hidden="true">1</span>Purpose and Description</a><a data-nav="section-2" href="#section-2"><span aria-hidden="true">2</span>Learning Outcomes and ASHA Standards</a><a data-nav="section-3" href="#section-3"><span aria-hidden="true">3</span>Class Structure and Course Roadmap</a><a data-nav="section-4" href="#section-4"><span aria-hidden="true">4</span>Materials – Optional Textbook</a><a data-nav="section-5" href="#section-5"><span aria-hidden="true">5</span>Individual Quizzes</a><a data-nav="section-6" href="#section-6"><span aria-hidden="true">6</span>Clinical Application Laboratories and Final Project</a><a data-nav="section-7" href="#section-7"><span aria-hidden="true">7</span>Grading and Competency</a><a data-nav="section-8" href="#section-8"><span aria-hidden="true">8</span>Attendance</a><a data-nav="section-9" href="#section-9"><span aria-hidden="true">9</span>Class Disruptions</a><a data-nav="section-10" href="#section-10"><span aria-hidden="true">10</span>How to Succeed in This Course</a><a data-nav="section-11" href="#section-11"><span aria-hidden="true">11</span>My Teaching Philosophy</a><a data-nav="section-12" href="#section-12"><span aria-hidden="true">12</span>Technical Requirements and Assistance</a><a data-nav="section-13" href="#section-13"><span aria-hidden="true">13</span>Student Resources</a><a data-nav="section-14" href="#section-14"><span aria-hidden="true">14</span>University of North Dakota Policies &amp; Resources</a></nav>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <div class="quick-grid">
+        <div class="metric"><span><strong>Individual quizzes · 40%</strong><small id="quizSummary">Cumulative assessment</small></span></div>
+        <div class="metric"><span><strong>Final group project · 40%</strong><small>20% written report + 20% seminar</small></span></div>
+        <div class="metric"><span><strong>Attendance &amp; CALs · 20%</strong><small>10% attendance + 10% CAL completion</small></span></div>
+      </div>
+      <section class="syllabus-section searchable" data-title="Purpose and Description" id="section-1">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-1" class="section-toggle" type="button"><span class="section-number">1</span><span class="section-title">Purpose and Description</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-1"><p>This syllabus outlines the policies, expectations, and procedures for this course. Please review it carefully and stay informed of any changes communicated through Blackboard.</p>
+    <p>CSD 532 is a graduate-level course on aphasia and related neurogenic communication disorders. It examines the neurological, linguistic, psychological, and social foundations of aphasia, its clinical characteristics, principles of assessment, prognosis and recovery, and evidence-based intervention. Through lectures, clinical application laboratories (CALs), and a semester-long group project, students will connect clinical knowledge to the experiences of people with aphasia and their families. The course introduces the International Classification of Functioning, Disability and Health (ICF) framework and examines aphasia beyond language impairment, including its effects on everyday communication, social participation, personal identity, and quality of life.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Learning Outcomes and ASHA Standards" id="section-2">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-2" class="section-toggle" type="button"><span class="section-number">2</span><span class="section-title">Learning Outcomes and ASHA Standards</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-2"><p>Upon successful completion of this course, students will be able to:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Course learning objectives table"><table class="objective-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">No.</th><th scope="col" role="columnheader">Course learning objective</th><th scope="col" role="columnheader">ASHA standard</th><th scope="col" role="columnheader">Associated content</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="No." role="cell">1</td><td data-label="Course learning objective" role="cell">Explain the foundations of human communication and their relevance to aphasia.</td><td data-label="ASHA standard" role="cell">IV-B</td><td data-label="Associated content" role="cell">Foundations of aphasia</td></tr><tr role="row"><td data-label="No." role="cell">2</td><td data-label="Course learning objective" role="cell">Describe the characteristics and consequences of aphasia and related neurogenic communication disorders.</td><td data-label="ASHA standard" role="cell">IV-C</td><td data-label="Associated content" role="cell">Aphasia and related disorders</td></tr><tr role="row"><td data-label="No." role="cell">3</td><td data-label="Course learning objective" role="cell">Explain and apply principles of prevention, assessment, and intervention in aphasia rehabilitation.</td><td data-label="ASHA standard" role="cell">IV-D</td><td data-label="Associated content" role="cell">Assessment and rehabilitation</td></tr><tr role="row"><td data-label="No." role="cell">4</td><td data-label="Course learning objective" role="cell">Apply relevant principles of the ASHA Code of Ethics to clinical practice in aphasia.</td><td data-label="ASHA standard" role="cell">IV-E</td><td data-label="Associated content" role="cell">Professional and clinical practice</td></tr><tr role="row"><td data-label="No." role="cell">5</td><td data-label="Course learning objective" role="cell">Critically evaluate research and integrate relevant evidence into clinical reasoning.</td><td data-label="ASHA standard" role="cell">IV-F</td><td data-label="Associated content" role="cell">Research and evidence-based practice</td></tr><tr role="row"><td data-label="No." role="cell">6</td><td data-label="Course learning objective" role="cell">Examine contemporary professional issues relevant to aphasia rehabilitation.</td><td data-label="ASHA standard" role="cell">IV-G</td><td data-label="Associated content" role="cell">Clinical and professional considerations</td></tr></tbody></table></div><h3>ASHA Standard IV: Knowledge outcomes</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Standard table"><table class=""><thead><tr><th scope="col">Standard</th><th scope="col">Knowledge area</th></tr></thead><tbody><tr><td data-label="Standard">IV-B</td><td data-label="Knowledge area">Foundations of human communication</td></tr><tr><td data-label="Standard">IV-C</td><td data-label="Knowledge area">Knowledge of communication disorders and differences</td></tr><tr><td data-label="Standard">IV-D</td><td data-label="Knowledge area">Principles and methods of prevention, assessment, and intervention</td></tr><tr><td data-label="Standard">IV-E</td><td data-label="Knowledge area">Principles and rules of the ASHA Code of Ethics</td></tr><tr><td data-label="Standard">IV-F</td><td data-label="Knowledge area">Research and evidence-based clinical practice</td></tr><tr><td data-label="Standard">IV-G</td><td data-label="Knowledge area">Contemporary professional issues</td></tr></tbody></table></div><p>Standards IV-C and IV-D are the primary standards addressed in this course, with emphasis on receptive and expressive language and literacy, cognition and cognitive aspects of communication, and social aspects of communication. Other listed standards are addressed as applicable to the course content. These are course contributions to the knowledge standards, not comprehensive coverage of all their clinical areas.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Class Structure and Course Roadmap" id="section-3">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-3" class="section-toggle" type="button"><span class="section-number">3</span><span class="section-title">Class Structure and Course Roadmap</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-3"><p>Class lectures and discussions are guided by the course objectives and applicable ASHA standards. At each regular instructional meeting after the first, students complete a brief individual quiz on the preceding lecture, participate in a lecture and a group CAL, share their findings, receive instructor feedback, and submit their revised group report. The first meeting is reserved for course orientation and the first lecture. The final meetings are reserved for student seminars.</p>
+    <h3>Regular class structure</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Activity table"><table class=""><thead><tr><th scope="col">Activity</th><th scope="col">Time</th></tr></thead><tbody><tr><td data-label="Activity">Individual quiz (previous lecture)</td><td data-label="Time">10 min</td></tr><tr><td data-label="Activity">Lecture</td><td data-label="Time">60 min</td></tr><tr><td data-label="Activity">Break</td><td data-label="Time">10 min</td></tr><tr><td data-label="Activity">Clinical application laboratory (CAL)</td><td data-label="Time">30 min</td></tr><tr><td data-label="Activity">Group reports (approximately 5 minutes per group)</td><td data-label="Time">20 min</td></tr><tr><td data-label="Activity">Instructor feedback and class discussion</td><td data-label="Time">15 min</td></tr><tr><td data-label="Activity">Revise and submit CAL report</td><td data-label="Time">5 min</td></tr><tr><td data-label="Activity"><strong>Total</strong></td><td data-label="Time"><strong>150 min</strong></td></tr></tbody></table></div>
+    <h3>Course roadmap</h3>
+    <p>The roadmap identifies the ASHA standards addressed in each topic and the assessment associated with that content. Each quiz is administered at the next scheduled class meeting, not during the lecture it assesses. The final lecture quiz is administered at the beginning of the first presentation meeting.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Course roadmap table"><table class="schedule-table" id="course-schedule" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Session</th><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Main topic</th><th scope="col" role="columnheader">ASHA standards</th><th scope="col" role="columnheader">Assessment</th></tr></thead>
+    <tbody id="schedule-body" role="rowgroup"></tbody>
+    <tbody class="fallback" role="rowgroup"><tr class="module-row" role="row"><th colspan="5" scope="rowgroup" role="cell">Module I: Foundations of aphasia</th></tr><tr role="row"><td data-label="Session" role="cell">1</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Introduction to aphasia, etiology, history, neurological foundations, and ICF</td><td data-label="ASHA standards" role="cell">IV-B, IV-C, IV-D</td><td data-label="Assessment" role="cell">Quiz 01</td></tr><tr role="row"><td data-label="Session" role="cell">2</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Classification and clinical characteristics of aphasia</td><td data-label="ASHA standards" role="cell">IV-C</td><td data-label="Assessment" role="cell">Quiz 02</td></tr><tr role="row"><td data-label="Session" role="cell">3</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Linguistic processing and modality-specific impairments</td><td data-label="ASHA standards" role="cell">IV-B, IV-C</td><td data-label="Assessment" role="cell">Quiz 03</td></tr><tr role="row"><td data-label="Session" role="cell">4</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Neuroplasticity, prognosis, and recovery</td><td data-label="ASHA standards" role="cell">IV-B, IV-D, IV-F</td><td data-label="Assessment" role="cell">Quiz 04</td></tr><tr class="module-row" role="row"><th colspan="5" scope="rowgroup" role="cell">Module II: Assessment</th></tr><tr role="row"><td data-label="Session" role="cell">5</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Principles of aphasia assessment and differential diagnosis</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-E</td><td data-label="Assessment" role="cell">Quiz 05</td></tr><tr role="row"><td data-label="Session" role="cell">6</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Assessment instruments, clinical interviewing, and interpretation</td><td data-label="ASHA standards" role="cell">IV-D, IV-E, IV-F</td><td data-label="Assessment" role="cell">Quiz 06</td></tr><tr class="module-row" role="row"><th colspan="5" scope="rowgroup" role="cell">Module III: Aphasia rehabilitation</th></tr><tr role="row"><td data-label="Session" role="cell">7</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Principles of linguistic processing-oriented therapy</td><td data-label="ASHA standards" role="cell">IV-D, IV-F</td><td data-label="Assessment" role="cell">Quiz 07</td></tr><tr role="row"><td data-label="Session" role="cell">8</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Specific impairment-based treatment approaches</td><td data-label="ASHA standards" role="cell">IV-D, IV-F</td><td data-label="Assessment" role="cell">Quiz 08</td></tr><tr role="row"><td data-label="Session" role="cell">9</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Functional rehabilitation, person-centered care, and life participation</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-G</td><td data-label="Assessment" role="cell">Quiz 09</td></tr><tr role="row"><td data-label="Session" role="cell">10</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Conversation-based intervention and communication partner training</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-F</td><td data-label="Assessment" role="cell">Quiz 10</td></tr><tr class="module-row" role="row"><th colspan="5" scope="rowgroup" role="cell">Module IV: Additional clinical considerations</th></tr><tr role="row"><td data-label="Session" role="cell">11</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Mental health, counseling, family involvement, and quality of life</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-E, IV-G</td><td data-label="Assessment" role="cell">Quiz 11</td></tr><tr role="row"><td data-label="Session" role="cell">12</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Multilingual aphasia and related neurogenic communication disorders</td><td data-label="ASHA standards" role="cell">IV-B, IV-C, IV-D, IV-G</td><td data-label="Assessment" role="cell">Quiz 12</td></tr><tr class="module-row" role="row"><th colspan="5" scope="rowgroup" role="cell">Module V: Student projects</th></tr><tr role="row"><td data-label="Session" role="cell">13</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Student presentations I</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-F, IV-G</td><td data-label="Assessment" role="cell">Final group project</td></tr><tr role="row"><td data-label="Session" role="cell">14</td><td data-label="Date" role="cell">See Blackboard</td><td data-label="Main topic" role="cell">Student presentations II</td><td data-label="ASHA standards" role="cell">IV-C, IV-D, IV-F, IV-G</td><td data-label="Assessment" role="cell">Final group project</td></tr></tbody></table></div>
+    <noscript><p>JavaScript is unavailable. The table shows the general course sequence; consult Blackboard for the current semester’s dates and assessment schedule.</p></noscript>
+    <p class="fine-print">The dates and pacing may be adjusted as needed. Blackboard announcements will communicate any changes. CALs and attendance are evaluated separately from the quiz-based knowledge assessment.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Materials – Optional Textbook" id="section-4">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-4" class="section-toggle" type="button"><span class="section-number">4</span><span class="section-title">Materials – Optional Textbook</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-4"><p>There is one recommended, optional textbook. Students may purchase it at their discretion. The course is not limited to the textbook, and students are not required to purchase it. Lecture materials, required readings, CAL instructions, and additional resources will be provided through Blackboard. Class lectures and discussions guide the quizzes.</p>
+    <p>Papathanasiou, I., &amp; Coppens, P. (Eds.). (2022). <em>Aphasia and related neurogenic communication disorders</em> (3rd ed.). Jones &amp; Bartlett Learning.</p>
+    <p>ISBN: 9781284184099. <a href="https://www.jblearning.com/catalog/productdetails/9781284184099" target="_blank" rel="noopener noreferrer">Publisher’s textbook information</a>.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Individual Quizzes" id="section-5">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-5" class="section-toggle" type="button"><span class="section-number">5</span><span class="section-title">Individual Quizzes</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-5"><p>Individual quizzes account for 40% of the course grade. Each quiz is approximately 10 minutes and assesses the preceding lecture. No quiz is given during the first class meeting. The final lecture is assessed before the first group seminar. There are no separate midterm or final exams.</p>
+    <p>Quizzes are equally weighted within the quiz category. They assess understanding and application of course content, instead of memorization alone. Complete quizzes individually and follow the instructions posted in Blackboard. If you anticipate missing a quiz, contact the instructor as soon as possible to discuss any applicable make-up or accommodation arrangements.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Clinical Application Laboratories and Final Project" id="section-6">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-6" class="section-toggle" type="button"><span class="section-number">6</span><span class="section-title">Clinical Application Laboratories and Final Project</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-6"><h3>Clinical Application Laboratories (CALs) — 10%</h3>
+    <p>CALs allow students to apply lecture content through small-group clinical reasoning and practical activities. They begin during the second class meeting and continue through the final instructional lecture. The same general activity structure is used throughout the semester, while cases and tasks vary with the lecture topic.</p>
+    <h4>Groups and rotating roles</h4>
+    <p>Students will be assigned randomly to four groups. If a group member wishes to change groups, they may make a mutually agreed exchange with a member of another group. Each student may exchange groups only once; inform the instructor of the agreed exchange. After that change, no further group changes will be permitted for that student. Groups will designate and rotate roles using the checklist provided in Blackboard. Roles may be combined when group size requires it.</p>
+    <h4>CAL reports and feedback</h4>
+    <ol><li>Work together during the activity and prepare an initial report (maximum one page).</li><li>The designated reporter summarizes the group’s discussion during the class report period.</li><li>After the instructor’s feedback and class discussion, work together to document corrections, additions, or changes in the revised-report section (maximum one page). Highlight revisions and retain the original response.</li><li>The designated reporter submits one final Word document per group to the appropriate Blackboard submission area before the end of class.</li></ol>
+    <p>CAL reports are graded for completion, not accuracy of clinical reasoning. A complete submission receives 100%; a missing or incomplete submission receives 0%. Follow the report template and rotating role checklist. Instructor feedback is formative and is intended to help students improve their clinical reasoning. Groups who miss a CAL report submission are responsible to contact the instructor immediately to discuss appropriate arrangements.</p>
+    <h3>Final group project — 40%</h3>
+    <p><strong>Aphasia Beyond Language Impairment: Human, Social, Cultural, and Clinical Perspectives.</strong> Each group will read and synthesize assigned literature throughout the semester and lead a seminar on its designated theme:</p>
+    <ul><li>Identity and lived experience</li><li>Disability, culture, and social inclusion</li><li>Social interaction and linguistic anthropology</li><li>Humanistic healthcare and rehabilitation</li></ul>
+    <p>Address the group-specific guiding questions through an integrated thematic discussion instead of separate article summaries. Prepare one written report (4–5 pages of main text, excluding references) and one set of seminar slides. Each seminar is approximately 60 minutes, including questions and discussion. All members are expected to contribute and attend the seminar; the group may decide who will present. Each member should be prepared to respond to questions. Cite literature in APA style, distinguish findings from interpretations, and consider clinical implications.</p>
+    <p>One designated member will submit the report and slides via Blackboard by the announced deadline. Final materials will be shared with classmates as supplementary learning resources. Refer to the project instructions in Blackboard for assigned readings, guiding questions, presentation schedule, and detailed rubric.</p>
+    <p>The project is assessed using a 100-point rubric (50 points for the written report and 50 points for the seminar). All members of a group receive the same project grade.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Grading and Competency" id="section-7">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-7" class="section-toggle" type="button"><span class="section-number">7</span><span class="section-title">Grading and Competency</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-7"><h3>Course grade distribution</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Assessment table"><table class=""><thead><tr><th scope="col">Assessment</th><th scope="col">Weight</th></tr></thead><tbody><tr><td data-label="Assessment">Individual quizzes</td><td data-label="Weight">40%</td></tr><tr><td data-label="Assessment">Final group project</td><td data-label="Weight">40%</td></tr><tr><td data-label="Assessment">Individual attendance</td><td data-label="Weight">10%</td></tr><tr><td data-label="Assessment">Clinical Application Laboratories (CALs)</td><td data-label="Weight">10%</td></tr><tr><td data-label="Assessment"><strong>Total</strong></td><td data-label="Weight"><strong>100%</strong></td></tr></tbody></table></div>
+    <h3>Letter grade conversion</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Letter grade table"><table class=""><thead><tr><th scope="col">Letter grade</th><th scope="col">Final percentage</th></tr></thead><tbody><tr><td data-label="Letter grade">A</td><td data-label="Final percentage">89.50–100.00</td></tr><tr><td data-label="Letter grade">B</td><td data-label="Final percentage">79.50–89.49</td></tr><tr><td data-label="Letter grade">C</td><td data-label="Final percentage">69.50–79.49</td></tr><tr><td data-label="Letter grade">D</td><td data-label="Final percentage">59.50–69.49</td></tr><tr><td data-label="Letter grade">F</td><td data-label="Final percentage">0–59.49</td></tr></tbody></table></div>
+    <h3>Knowledge competency</h3>
+    <p>Individual knowledge competency is evaluated separately from the overall course grade. Each quiz identifies the ASHA standards associated with its content. For each designated standard, the student’s cumulative competency indicator is the average of their percentage grades on all quizzes associated with that standard. <strong>A minimum of 70% is required for each designated knowledge standard, regardless of the overall course grade. Students who fall below 70% will be notified and given instructions regarding the applicable remediation requirements.</strong></p>
+    <p>Attendance, CAL completion, and shared group project grades are not included in individual competency calculations. A quiz associated with multiple standards contributes its overall percentage to each of those standards; the cumulative indicator is based on quiz-level performance.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Attendance" id="section-8">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-8" class="section-toggle" type="button"><span class="section-number">8</span><span class="section-title">Attendance</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-8"><p>Regular attendance is important for your learning. Attendance is recorded at each scheduled class meeting, including student presentations, and accounts for 10% of the overall course grade.</p>
+    <ul><li>Present: 100%</li><li>Unexcused absence: 0%</li><li>Excused absence: excluded from the attendance grade calculation.</li></ul>
+    <p>If you need to be absent, contact the instructor as soon as possible. You are responsible for obtaining missed course materials and following up regarding any missed quizzes or CALs. Applicable accommodations and university policies will be respected.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Class Disruptions" id="section-9">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-9" class="section-toggle" type="button"><span class="section-number">9</span><span class="section-title">Class Disruptions</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-9"><p>During class, please give your full attention to the class. Using devices that are not necessary for the class can distract both you and your classmates. Everyone has the right to education. Kindly silence notifications to help maintain an attentive learning environment. Devices are welcome when needed for course activities or approved accommodations. If you have an emergency that requires you to make or receive phone calls or texts during class, please step out of the classroom to attend to it. Your cooperation is greatly appreciated.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="How to Succeed in This Course" id="section-10">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-10" class="section-toggle" type="button"><span class="section-number">10</span><span class="section-title">How to Succeed in This Course</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-10"><ol><li>Attend class, participate actively, and keep up with each lecture.</li><li>Review your notes and learning objectives before each quiz.</li><li>Take CALs seriously and use feedback to revise your clinical reasoning.</li><li>Read and discuss your assigned project literature throughout the semester instead of waiting until the end.</li><li>Contribute to your group and take responsibility for your rotating role.</li><li>Ask for help if you do not understand something.</li><li>Take responsibility for your own learning and have fun learning.</li></ol></div>
+    </section>
+<section class="syllabus-section searchable" data-title="My Teaching Philosophy" id="section-11">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-11" class="section-toggle" type="button"><span class="section-number">11</span><span class="section-title">My Teaching Philosophy</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-11">
+          <ol>
+            <li>Create a comfortable and respectful learning environment for students.</li>
+            <li>Motivate students to maximize their learning as much as they can.</li>
+            <li>Make learning enjoyable and engaging.</li>
+            <li>Help students apply what they learn to real-life situations.</li>
+            <li>Encourage students to use their knowledge to impact others through their responsibilities positively.
+            </li>
+            <li>Foster students' ability to think critically and analyze course material.</li>
+            <li>Build a classroom where every student feels valued and respects diversity.</li>
+            <li>Facilitate self-directed learning by providing various types of material for students to learn.</li>
+            <li>Recognize the importance of student well-being and create a supportive environment that helps mental and
+              emotional health besides academic growth.</li>
+          </ol>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="Technical Requirements and Assistance" id="section-12">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-12" class="section-toggle" type="button"><span class="section-number">12</span><span class="section-title">Technical Requirements and Assistance</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-12">
+          <p>
+            Whether you’re taking courses in the classroom or online, it’s important to have the right technology and
+            equipment. Visit the
+            <a href="https://campus.und.edu/campus-services/uit/tech-requirements.html" rel="noopener noreferrer"
+              target="_blank">
+              UND Technical Requirements
+            </a>
+            webpage for more information. Students are expected to use their official UND email in the course. For
+            technical assistance, please contact
+            <a href="https://campus.und.edu/campus-services/uit/tech-requirements.html" rel="noopener noreferrer"
+              target="_blank">
+              UND Technical Support
+            </a>.
+            Visit the University Information Technologies (UIT) website for their hours, help documents, and other
+            resources. Visit the UIT website for additional support and information about general tech requirements for
+            students including information about devices, operating systems, software, internet connection, and
+            major-specific tech requirements.
+          </p>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="Student Resources" id="section-13">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-13" class="section-toggle" type="button"><span class="section-number">13</span><span class="section-title">Student Resources</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-13">
+          <p>
+            UND is committed to supporting your academic success and personal well-being. For a comprehensive list of
+            available services, please visit the
+            <a href="https://und.edu/academics/services/index.html" rel="noopener noreferrer" target="_blank">Student
+              Resources Page</a>.
+            Students have access to a wide range of support services, including the
+            <a href="https://und.edu/academics/writing-center/" rel="noopener noreferrer" target="_blank">UND Writing
+              Center</a>,
+            <a href="https://und.edu/academics/services/academic-support/tutoring.html" rel="noopener noreferrer"
+              target="_blank">Tutoring and Learning Services</a>,
+            <a href="https://und.edu/academics/testing-services/index.html" rel="noopener noreferrer"
+              target="_blank">Testing Services</a>,
+            and many other academic and student support resources. Students also have access to the UND Student Resource
+            Site through
+            Blackboard. You are encouraged to become familiar with the tools, tutorials, and resources available within
+            Blackboard, as they can help you successfully navigate the course and make effective use of the
+            <a href="https://und.edu/academics/ttada/academic-technologies/" rel="noopener noreferrer"
+              target="_blank">university’s educational technologies</a>.
+          </p>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="University of North Dakota Policies &amp; Resources" id="section-14">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-14" class="section-toggle" type="button"><span class="section-number">14</span><span class="section-title">University of North Dakota Policies &amp; Resources</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-14">
+          <h3>14.1. Academic Integrity</h3>
+          <p>Academic integrity is a serious matter, and any deviations from appropriate behavior will be dealt with
+            strongly. At the discretion of the professor, situations of concern may be dealt with as a scholastic matter
+            or a disciplinary matter.</p>
+          <p>As a scholastic matter, the professor has the discretion to determine appropriate penalties to the
+            student’s workload or grade, but the situation may be resolved without involving many individuals. An
+            alternative is to treat the situation as a disciplinary matter, which can result in suspension from the
+            University, or have lesser penalties. Be aware that I view this as a very serious matter, and will have
+            little tolerance of or sympathy for questionable practices. A student who attempts to obtain credit for work
+            that is not their own (whether that be on a paper, quiz, homework assignment, exam, etc.) will likely
+            receive a failing grade for that item of work, and at the professor’s discretion, may also receive a failing
+            grade in the course. Read more in the <a href="https://und.edu/student-life/code-of-student-life.html"
+              rel="noopener noreferrer" target="_blank">Code of Student Life</a>.
+          </p>
+          <h3>14.2. Accessibility for Students</h3>
+          <p>The University of North Dakota is committed to providing equal access to students with documented
+            disabilities. To ensure access to your classes and program, please contact <a
+              href="https://und.edu/student-life/student-disability-resources/index.html" rel="noopener noreferrer"
+              target="_blank">Student Disability Resources</a> to
+            engage in a confidential discussion about accommodations for the classroom, clinical and/or online course
+            settings. Accommodations are not provided retroactively. Students are encouraged to register with Student
+            Disability Resources at the start of their class/program. More information can be obtained by email
+            <a href="mailto:UND.sdr@UND.edu" rel="noopener noreferrer" target="_blank">UND.sdr@UND.edu</a> or by phone
+            at 701.777.2664.
+          </p>
+          <p>If you receive an exam accommodation from Student Disability Resources, please share the letter with the
+            Office of Extended Learning at <a href="mailto:UND.courses@UND.edu" rel="noopener noreferrer"
+              target="_blank">UND.courses@UND.edu</a>.
+          </p>
+          <h3>14.3. Religious Accommodations</h3>
+          <p>UND offers religious accommodations, which are reasonable changes in the academic environment that enable a
+            student to practice or observe a sincerely held religious belief without undue hardship on the University.
+            Examples include time for prayer or the ability to attend religious events or observe a religious holiday.
+            To request an accommodation, complete <a
+              href="https://cm.maxient.com/reportingform.php?UnivofND&amp;layout_id=4" rel="noopener noreferrer"
+              target="_blank">student religious accommodation request form</a>. If you have any
+            questions, you may contact the <a href="https://campus.und.edu/civil-rights/staff.html"
+              rel="noopener noreferrer" target="_blank">Equal Opportunity &amp; Title IX Office</a>.
+          </p>
+          <h3>14.4. Pregnancy Accommodations</h3>
+          <p>Students who need assistance with academic adjustments related to pregnancy or childbirth may contact the
+            Equal Opportunity &amp; Title IX Office to learn about your options. Additional information and services may
+            be found at <a href="https://campus.und.edu/civil-rights/pregnancy.html" rel="noopener noreferrer"
+              target="_blank">Pregnancy Resources</a>.
+          </p>
+          <h3>14.5. Resolution of Problems</h3>
+          <p>Should a problem occur, you should speak to your instructor first. If the problem is not resolved by
+            speaking with your instructor, contact the department chair, and next to the Dean’s office. Should the
+            problem persist after taking these initial steps, you have the right to go to the provost next, and then to
+            the president.</p>
+          <h3>14.6. Notice of Nondiscrimination</h3>
+          <p>It is the policy of the University of North Dakota that no person shall be discriminated against because of
+            race, religion, age, color, gender, disability, national origin, creed, sexual orientation, gender identity,
+            genetic information, marital status, veteran’s status, or political belief or affiliation and the equal
+            opportunity and access to facilities shall be available to all. Concerns regarding Title IX, Title VI, Title
+            VII, ADA, and Section 504 may be addressed to Donna Smith, Assistant Vice President for Equal Opportunity
+            &amp; Title IX and Title IX/ADA Coordinator, by calling 701.777.4171 or emailing <a
+              href="mailto:UND.EO.TitleIX@UND.edu" rel="noopener noreferrer" target="_blank">UND.EO.TitleIX@UND.edu</a>.
+            Concerns can also be directed to the Office for Civil Rights, U.S. Department of Education, 230 S. Dearborn
+            St., 37th Floor, Chicago, IL 60604, or any other federal agency.</p>
+          <h3>14.7. Reporting Discrimination, Harassment, or Sexual Misconduct</h3>
+          <p>If you or a friend has experienced sexual misconduct, such as sexual harassment, sexual assault, domestic
+            violence, dating violence, or stalking, please contact the <a
+              href="https://campus.und.edu/civil-rights/staff.html" rel="noopener noreferrer" target="_blank">Equal
+              Opportunity &amp; Title IX Office</a> or UND’s
+            Title IX Coordinator, Donna Smith, for assistance:</p>
+          <p>701.777.4171; <a href="mailto:donna.smith@UND.edu" rel="noopener noreferrer"
+              target="_blank">donna.smith@UND.edu</a>. You may also contact the Equal Opportunity &amp; Title
+            IX office if you
+            or a friend has experienced discrimination or harassment based on a protected class, such as race, color,
+            national origin, religion, sex, age, disability, sexual orientation, gender identity, genetic information,
+            pregnancy, marital or parental status, veteran's status, or political belief or affiliation.</p>
+          <h3>14.8. Faculty Reporting Obligations Regarding Discrimination, Harassment, and Sexual Misconduct</h3>
+          <p>It is important for students to understand that faculty are required to share with UND’s Title IX
+            Coordinator any incidents of sexual misconduct or of discrimination or harassment based on a protected class
+            they become aware of, even if those incidents occurred in the past or are disclosed as part of a class
+            assignment. This does not mean an investigation will occur if the student does not want that, but it does
+            allow UND to provide resources to help the student continue to be successful at UND. If you have been
+            impacted by discrimination, harassment, or sexual misconduct, you can find information about confidential
+            support services at the <a href="https://campus.und.edu/civil-rights/staff.html" rel="noopener noreferrer"
+              target="_blank">Equal Opportunity &amp; Title IX Office</a>.
+          </p>
+          <h3>14.9. How to Seek Help When in Distress</h3>
+          <p>We know that while college is a wonderful time for most students, some students may struggle or have issues
+            that arise. You may experience students in distress on campus, in your classroom, in your home, or within
+            residence halls. Distressed students may initially seek assistance from faculty, staff members, their
+            parents, and other students. In addition to the support we can provide to each other, there are also
+            professional support services available to students on campus through the Dean of Students and the
+            <a href="https://und.edu/student-life/counseling-center/index.html" rel="noopener noreferrer"
+              target="_blank">University Counseling Center</a>. Both staffs are available to consult with you
+            about getting help or providing
+            a friend with the help that he or she may need. For more information, visit the <a
+              href="https://und.edu/npcc/und-care.html" rel="noopener noreferrer" target="_blank"> UND Cares
+              Program</a>.
+          </p>
+          <h3>14.10. Land Acknowledgement Statement</h3>
+          <p>Today, the University of North Dakota rests on the ancestral lands of the Pembina and Red Lake Bands of
+            Ojibwe and the Dakota Oyate - presently existing as composite parts of the Red Lake, Turtle Mountain, White
+            Earth Bands, and the Dakota Tribes of Minnesota and North Dakota.</p>
+          <p>We acknowledge the people who resided here for generations and recognize that the spirit of the Ojibwe and
+            Oyate people permeates this land. As a university community, we will continue to build upon our relations
+            with the First Nations of the State of North Dakota - the Mandan, Hidatsa, and Arikara Nation,
+            Sisseton-Wahpeton Oyate Nation, Spirit Lake Nation, Standing Rock Sioux Tribe, and Turtle Mountain Band of
+            Chippewa Indians.</p>
+        </div>
+    </section>
+      <div class="notice"><strong>IMPORTANT NOTE:</strong> The instructor reserves the right to update the syllabus as class needs arise. Changes to the schedule, syllabus, course content, assessments, or policies will be communicated promptly through Blackboard.</div>
+    </main>
+</div>
+<footer>Last update: <span id="updatedLabel">See Blackboard.</span></footer>
+<!--
+    SEMESTER UPDATE GUIDE (instructor only; not displayed):
+    Edit the COURSE_OFFERING JSON block below for a new term. Dates, meeting time,
+    location, office hours and schedule are here. Each schedule row:
+    [date, module number, topic, standards, type (lecture / project / break)].
+    Add, remove, reorder, or merge rows as needed; standard labels and topic may
+    be edited here. Sessions, quizzes and CAL counts are calculated from the
+    rows. The first lecture is orientation; one quiz per lecture, administered
+    at the next scheduled class; CALs begin with the second lecture.
+    Keep general objectives, assessment weights and policies in the HTML above
+    unless course requirements change. Review UND policy language each term.
+-->
+<script type="application/json" id="course-offering">
+{
+  "term": "Spring 2027",
+  "meeting": "Fridays, 8:30–11:00 AM",
+  "location": "230 Gamble Hall",
+  "officeHours": "TBD",
+  "lastUpdated": "December 17, 2026",
+  "schedule": [
+    ["Jan 15", 1, "Introduction to aphasia, etiology, history, neurological foundations, and ICF", "IV-B, IV-C, IV-D", "lecture"],
+    ["Jan 22", 1, "Classification and clinical characteristics of aphasia", "IV-C", "lecture"],
+    ["Jan 29", 1, "Linguistic processing and modality-specific impairments", "IV-B, IV-C", "lecture"],
+    ["Feb 5", 1, "Neuroplasticity, prognosis, and recovery", "IV-B, IV-D, IV-F", "lecture"],
+    ["Feb 12", 2, "Principles of aphasia assessment and differential diagnosis", "IV-C, IV-D, IV-E", "lecture"],
+    ["Feb 19", 2, "Assessment instruments, clinical interviewing, and interpretation", "IV-D, IV-E, IV-F", "lecture"],
+    ["Feb 26", 3, "Principles of linguistic processing-oriented therapy", "IV-D, IV-F", "lecture"],
+    ["Mar 5", 3, "Specific impairment-based treatment approaches", "IV-D, IV-F", "lecture"],
+    ["Mar 12", 3, "Spring break", "—", "break"],
+    ["Mar 19", 3, "Functional rehabilitation, person-centered care, and life participation", "IV-C, IV-D, IV-G", "lecture"],
+    ["Mar 26", 3, "Holiday break", "—", "break"],
+    ["Apr 2", 3, "Conversation-based intervention and communication partner training", "IV-C, IV-D, IV-F", "lecture"],
+    ["Apr 9", 4, "Mental health, counseling, family involvement, and quality of life", "IV-C, IV-D, IV-E, IV-G", "lecture"],
+    ["Apr 16", 4, "Multilingual aphasia and related neurogenic communication disorders", "IV-B, IV-C, IV-D, IV-G", "lecture"],
+    ["Apr 23", 5, "Student presentations I", "IV-C, IV-D, IV-F, IV-G", "project"],
+    ["Apr 30", 5, "Student presentations II", "IV-C, IV-D, IV-F, IV-G", "project"]
+  ]
+}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var sections = Array.from(document.querySelectorAll('.syllabus-section'));
+  var buttons = Array.from(document.querySelectorAll('.section-toggle'));
+  var expandButton = document.getElementById('expandAll');
+  var searchInput = document.getElementById('sectionSearch');
+  var searchStatus = document.getElementById('searchStatus');
+  var navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+  var savedOpen = null;
+  var modules = {
+    1: 'Module I: Foundations of aphasia',
+    2: 'Module II: Assessment',
+    3: 'Module III: Aphasia rehabilitation',
+    4: 'Module IV: Additional clinical considerations',
+    5: 'Module V: Student projects'
+  };
+
+  function setText(id, value) {
+    if (value) document.getElementById(id).textContent = value;
+  }
+
+  // The offering configuration is the only semester-specific source.
+  function renderOffering() {
+    try {
+      var offering = JSON.parse(document.getElementById('course-offering').textContent);
+      if (!Array.isArray(offering.schedule) || !offering.schedule.length) throw new Error('Missing schedule');
+      setText('termLabel', offering.term ? '• ' + offering.term : '');
+      setText('meetingLabel', offering.meeting);
+      setText('locationLabel', offering.location);
+      setText('officeHoursLabel', offering.officeHours);
+      setText('updatedLabel', offering.lastUpdated);
+      var tbody = document.getElementById('schedule-body');
+      var fragment = document.createDocumentFragment();
+      var lesson = 0, session = 0, lastModule = null;
+      var labels = ['Session','Date','Main topic','ASHA standards','Assessment'];
+      offering.schedule.forEach(function (row) {
+        if (!Array.isArray(row) || row.length !== 5) throw new Error('Invalid schedule row');
+        var date = row[0], module = row[1], topic = row[2], standards = row[3], type = row[4];
+        if (['lecture','project','break'].indexOf(type) < 0) throw new Error('Invalid schedule type');
+        if (module !== lastModule) {
+          var group = document.createElement('tr');
+          group.className = 'module-row';
+          group.setAttribute('role','row');
+          var th = document.createElement('th');
+          th.colSpan = 5; th.scope = 'rowgroup'; th.setAttribute('role','cell');
+          th.textContent = modules[module] || ('Module ' + module);
+          group.appendChild(th); fragment.appendChild(group);
+          lastModule = module;
+        }
+        var assessment = '—';
+        if (type !== 'break') session++;
+        if (type === 'lecture') {
+          lesson++;
+          assessment = 'Quiz ' + String(lesson).padStart(2,'0');
+        } else if (type === 'project') assessment = 'Final group project';
+        var tr = document.createElement('tr');
+        tr.setAttribute('role','row');
+        if (type === 'break') tr.className = 'break-row';
+        var values = [type === 'break' ? '—' : session, date || 'See Blackboard', topic, standards || '—', assessment];
+        values.forEach(function (value, index) {
+          var td = document.createElement('td');
+          td.setAttribute('role','cell');
+          td.setAttribute('data-label',labels[index]);
+          td.textContent = String(value);
+          tr.appendChild(td);
+        });
+        fragment.appendChild(tr);
+      });
+      tbody.textContent = '';
+      tbody.appendChild(fragment);
+      setText('quizSummary', lesson + ' quizzes • ' + Math.max(0, lesson - 1) + ' CALs');
+    } catch (error) {
+      document.getElementById('course-schedule').classList.add('schedule-fallback');
+      console.warn('Course offering could not be rendered; showing general roadmap.', error);
+    }
+  }
+  renderOffering();
+
+  function contentFor(button) {
+    return document.getElementById(button.getAttribute('aria-controls'));
+  }
+  function setOpen(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    contentFor(button).classList.toggle('hidden', !open);
+  }
+  function visibleButtons() {
+    return buttons.filter(function (b) { return !b.closest('.syllabus-section').classList.contains('hidden'); });
+  }
+  function updateExpandLabel() {
+    var shown = visibleButtons();
+    var allOpen = shown.length > 0 && shown.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    expandButton.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    expandButton.disabled = shown.length === 0;
+  }
+  buttons.forEach(function (b) {
+    setOpen(b, false);
+    b.addEventListener('click', function () {
+      setOpen(b, b.getAttribute('aria-expanded') !== 'true');
+      updateExpandLabel();
+    });
+  });
+  expandButton.addEventListener('click', function () {
+    var shown = visibleButtons();
+    var open = !shown.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    shown.forEach(function (b) { setOpen(b, open); });
+    updateExpandLabel();
+  });
+
+  function clearHighlights(section) {
+    Array.from(section.querySelectorAll('mark.search-highlight')).forEach(function (mark) {
+      var parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    });
+  }
+  function highlight(section, query) {
+    // Avoid stateful regex.test on successive text nodes.
+      var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var rx = new RegExp(escaped, 'gi');
+    var check = new RegExp(escaped, 'i');
+    var walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentElement;
+        if (!p || p.closest('mark.search-highlight, script, style, button, input')) return NodeFilter.FILTER_REJECT;
+        return check.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment(), last = 0;
+      node.nodeValue.replace(rx, function (match, offset) {
+        frag.appendChild(document.createTextNode(node.nodeValue.slice(last, offset)));
+        var mark = document.createElement('mark');
+        mark.className = 'search-highlight';
+        mark.textContent = match; frag.appendChild(mark);
+        last = offset + match.length;
+        return match;
+      });
+      frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function applySearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    if (q && savedOpen === null) {
+      savedOpen = buttons.map(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    }
+    var matches = 0;
+    sections.forEach(function (section, i) {
+      clearHighlights(section);
+      var match = !q || section.textContent.toLowerCase().indexOf(q) !== -1;
+      section.classList.toggle('hidden', !match);
+      navLinks[i].classList.toggle('hidden', !match);
+      if (q && match) { setOpen(buttons[i], true); highlight(section, q); }
+      if (!q && savedOpen !== null) setOpen(buttons[i], savedOpen[i]);
+      if (match) matches++;
+    });
+    if (!q) savedOpen = null;
+    searchStatus.textContent = q ? (matches ? matches + (matches === 1 ? ' matching section' : ' matching sections') : 'No matching sections. Try another search.') : '';
+    updateExpandLabel();
+  }
+  searchInput.addEventListener('input', applySearch);
+
+  function openTarget(id) {
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('syllabus-section')) return;
+    if (searchInput.value) { searchInput.value = ''; applySearch(); }
+    setOpen(target.querySelector('.section-toggle'), true);
+    updateExpandLabel();
+  }
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () { openTarget(link.getAttribute('data-nav')); });
+  });
+  window.addEventListener('hashchange', function () { openTarget(location.hash.slice(1)); });
+
+  var themeToggle = document.getElementById('themeToggle');
+  function setTheme(dark) {
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  setTheme(false);
+  themeToggle.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    setTheme(dark);
+  });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+  var topbar = document.querySelector('.topbar');
+  function updateHeaderHeight() {
+    root.style.setProperty('--topbar-height', window.innerWidth <= 820 ? '0px' : topbar.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', updateHeaderHeight);
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(topbar);
+  function progress() {
+    var pct = (window.pageYOffset || root.scrollTop || 0) / Math.max(1, root.scrollHeight - root.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = Math.min(100, Math.max(0,pct)) + '%';
+  }
+  window.addEventListener('scroll', progress, {passive:true});
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === entry.target.id); });
+        }
+      });
+    }, {rootMargin:'-25% 0px -65% 0px'});
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  var readButton = document.getElementById('readSelectionBtn');
+  var pause = document.getElementById('pauseResumeBtn');
+  var stop = document.getElementById('stopReadingBtn');
+  var status = document.getElementById('readAloudStatus');
+  var selection = '', current = null;
+  var supportsSpeech = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  function selectedText() { return window.getSelection ? window.getSelection().toString().trim() : ''; }
+  function rememberSelection() { var s = selectedText(); if (s) selection = s; }
+  function resetReading(message) {
+    current = null;
+    pause.classList.add('hidden'); stop.classList.add('hidden');
+    pause.textContent = 'Pause'; status.textContent = message || '';
+  }
+  document.addEventListener('selectionchange', rememberSelection);
+  readButton.addEventListener('pointerdown', rememberSelection);
+  readButton.addEventListener('mousedown', rememberSelection);
+  readButton.addEventListener('click', function () {
+    var text = selectedText() || selection;
+    if (!supportsSpeech) { status.textContent = 'Read aloud is unavailable in this browser. Use your device’s screen reader or text-to-speech feature.'; return; }
+    if (!text) { status.textContent = 'Select text on the page first, then choose “Read selected text.”'; return; }
+    window.speechSynthesis.cancel();
+    var utterance = new SpeechSynthesisUtterance(text); current = utterance;
+    utterance.lang = 'en-US';
+    utterance.onstart = function () {
+      if (current !== utterance) return;
+      status.textContent = 'Reading selected text.';
+      pause.classList.remove('hidden'); stop.classList.remove('hidden');
+      pause.textContent = 'Pause';
+    };
+    utterance.onpause = function () { if (current === utterance) { status.textContent = 'Reading paused.'; pause.textContent='Resume'; } };
+    utterance.onresume = function () { if (current === utterance) { status.textContent = 'Reading selected text.'; pause.textContent='Pause'; } };
+    utterance.onend = function () { if (current === utterance) resetReading('Finished reading selected text.'); };
+    utterance.onerror = function () { if (current === utterance) resetReading('Read aloud could not start or finish on this device.'); };
+    window.speechSynthesis.speak(utterance);
+  });
+  pause.addEventListener('click', function () {
+    if (!supportsSpeech || !current) return;
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    else if (window.speechSynthesis.speaking) window.speechSynthesis.pause();
+  });
+  stop.addEventListener('click', function () {
+    if (supportsSpeech) window.speechSynthesis.cancel();
+    resetReading('Reading stopped.');
+  });
+  window.addEventListener('beforeunload', function () { if (supportsSpeech) window.speechSynthesis.cancel(); });
+
+  root.classList.remove('no-js'); root.classList.add('js');
+  openTarget(location.hash.slice(1));
+  updateExpandLabel(); updateHeaderHeight(); progress();
+})();
+
+</script>
+</body>
+</html>
