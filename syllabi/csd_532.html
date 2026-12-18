@@ -1124,12 +1124,57 @@ property of their respective owners.
     @media print {
       .hero-quote {
         max-width: none;
-        margin: 0 0 20pt;
+        margin: 0 0 4pt;
         color: #444 !important;
         font-size: 18pt;
         line-height: 1.15;
         break-inside: avoid;
         page-break-inside: avoid;
+      }
+    }
+
+    /* Smaller source attribution directly beneath the banner quote. */
+    .hero-quote-attribution {
+      box-sizing: border-box;
+      max-width: 950px;
+      width: 100%;
+      margin: .5rem 0 0;
+      padding-left: 1.42rem;
+      padding-left: clamp(1.42rem, 4.26vw, 3.55rem);
+      font-size: .85rem;
+      font-size: clamp(.8rem, 1.2vw, 1rem);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #fff;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .hero-quote-attribution a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+    @media screen and (max-width: 600px) {
+      .hero-quote-attribution {
+        padding-left: clamp(1.42rem, 12.78vw, 2.84rem);
+      }
+    }
+    @media print {
+      .hero-quote-attribution {
+        max-width: none;
+        margin: 0 0 16pt;
+        padding-left: 25.56pt;
+        font-size: 9.5pt;
+        line-height: 1.35;
+        color: #444 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .hero-quote-attribution a {
+        color: #8a3507 !important;
+        text-decoration: underline !important;
+        text-underline-offset: .12em;
       }
     }
 </style>
@@ -1151,6 +1196,7 @@ property of their respective owners.
         <div class="kicker">University of North Dakota <span id="termLabel">• Current term: see Blackboard</span></div>
         <h1 id="course-title">CSD 532: Aphasia</h1>
         <blockquote class="hero-quote">“You know, sometimes long for my, well, how I used to be before. I was fun then, you know.”</blockquote>
+        <div class="hero-quote-attribution">- Frida, a person living with aphasia (<a href="https://doi.org/10.1080/02687038.2019.1594151" target="_blank" rel="noopener noreferrer">Taubner et al., 2020, p. 309</a>)</div>
         <div class="info-grid">
             <div class="info-card"><small>Instructor</small><strong>Shahryar Zainaee, Ph.D.</strong></div>
             <div class="info-card"><small>Meeting</small><strong id="meetingLabel">See Blackboard</strong></div>
