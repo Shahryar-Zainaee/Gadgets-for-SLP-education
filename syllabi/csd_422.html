@@ -1,0 +1,2160 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="light">
+<!--
+CSD 422 Interactive Syllabus
+Copyright (c) 2026 Shahryar Zainaee
+
+The HTML, CSS, and JavaScript code contained in this file is licensed under
+the MIT License. See https://opensource.org/license/mit.
+
+Unless otherwise indicated, the original instructional content and syllabus
+materials created by Shahryar Zainaee are © 2026 Shahryar Zainaee. Official
+University of North Dakota policies, resources, trademarks, and other
+third-party materials included or referenced in this document remain the
+property of their respective owners.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive syllabus for CSD 422: Neuroanatomy of Communication Disorders">
+<title>CSD 422 | Neuroanatomy of Communication Disorders | Spring 2027</title>
+<style>
+    :root {
+      --burgundy: #960030;
+      --burgundy-dark: #780026;
+      --burgundy-deep: #480018;
+      --und-white: #FFFFFF;
+      --und-black: #111111;
+      --und-gray: #b6b4b8;
+      --focus-color: #f3aec7;
+
+      --bg: #f2f2f4;
+      --bg-elevated: #fafafb;
+      --panel: rgba(255, 255, 255, .94);
+      --panel-solid: #FFFFFF;
+      --text: #29282c;
+      --muted: #58545c;
+      --border: #dedce1;
+      --border-strong: #c9c5cd;
+      --accent: #960030;
+      --accent-dark: #780026;
+      --accent-deep: #59001d;
+      --soft: #f7eaf0;
+      --soft-strong: #ecd4df;
+      --success: #780026;
+      --danger: #a52443;
+      --warning: #f3aec7;
+      --shadow-sm: 0 6px 18px rgba(58, 47, 57, .06);
+      --shadow: 0 18px 46px rgba(58, 47, 57, .10);
+      --shadow-lg: 0 28px 70px rgba(53, 45, 53, .16);
+      --radius-sm: .75rem;
+      --radius: 1rem;
+      --radius-lg: 1.5rem;
+      --topbar-height: 74px;
+      --content-width: 1320px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #18181c;
+      --bg-elevated: #222226;
+      --panel: rgba(41, 41, 46, .94);
+      --panel-solid: #29292e;
+      --text: #f5f3f6;
+      --muted: #cfcbd2;
+      --border: #45434b;
+      --border-strong: #625d68;
+      --accent: #f2a6c1;
+      --accent-dark: #ffc0d4;
+      --accent-deep: #ffe0ea;
+      --soft: #3c2531;
+      --soft-strong: #523040;
+      --success: #69DF99;
+      --danger: #FF97A2;
+      --warning: #f3aec7;
+      --shadow-sm: 0 8px 22px rgba(0, 0, 0, .20);
+      --shadow: 0 20px 50px rgba(0, 0, 0, .32);
+      --shadow-lg: 0 30px 80px rgba(0, 0, 0, .40);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--topbar-height) + 1rem);
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% -10%, rgba(150, 0, 48, .13), transparent 28rem),
+        linear-gradient(180deg, var(--bg-elevated) 0, var(--bg) 28rem);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.68;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(150, 0, 48, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 0, 48, .045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, #000, transparent 45rem);
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-thickness: .08em;
+      text-underline-offset: .14em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--accent-deep);
+    }
+
+    button,
+    input,
+    select {
+      max-width: 100%;
+      font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    select {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus-color);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem;
+      width: 100%;
+      min-height: 74px;
+      padding: .7rem clamp(.8rem, 2vw, 1.35rem);
+      background: color-mix(in srgb, var(--panel-solid) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(53, 45, 53, .08);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--burgundy), #d6a5b7 50%, var(--burgundy));
+    }
+
+    .brand {
+      flex: 1 1 310px;
+      min-width: 0;
+      margin-right: auto;
+      color: var(--accent-deep);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      min-height: 42px;
+      border: 1px solid var(--border);
+      background: var(--panel-solid);
+      color: var(--text);
+      border-radius: 999px;
+      padding: .52rem .85rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--accent-deep);
+      box-shadow: 0 10px 24px rgba(150, 0, 48, .14);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .progress-wrap {
+      flex: 0 1 136px;
+      width: 136px;
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--burgundy), #d6a5b7);
+      transition: width .15s ease;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      padding: clamp(3.2rem, 8vw, 6.6rem) clamp(1rem, 5vw, 5rem) clamp(3rem, 6vw, 5rem);
+      overflow: hidden;
+      color: var(--und-white);
+      background:
+        radial-gradient(circle at 90% 16%, rgba(255, 255, 255, .17), transparent 19rem),
+        radial-gradient(circle at 72% 120%, rgba(0, 0, 0, .24), transparent 28rem),
+        linear-gradient(135deg, #64001f 0%, #80002a 45%, #960030 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .hero::before {
+      width: 34rem;
+      height: 34rem;
+      top: -22rem;
+      right: -7rem;
+      box-shadow: 0 0 0 4rem rgba(255, 255, 255, .035), 0 0 0 8rem rgba(255, 255, 255, .025);
+    }
+
+    .hero::after {
+      width: 17rem;
+      height: 17rem;
+      bottom: -11rem;
+      left: 7%;
+      box-shadow: 0 0 0 3rem rgba(255, 255, 255, .03);
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .42rem .7rem;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      max-width: 950px;
+      margin: .9rem 0 1.4rem;
+      font-size: clamp(2.25rem, 6.4vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.08rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    .info-card {
+      min-width: 0;
+      min-height: 106px;
+      padding: 1rem 1.05rem;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 1rem;
+      background: rgba(66, 0, 24, .46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 16px 32px rgba(0, 0, 0, .12);
+      overflow-wrap: anywhere;
+      backdrop-filter: blur(12px);
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      background: rgba(66, 0, 24, .58);
+    }
+
+    .info-card small {
+      display: block;
+      margin-bottom: .32rem;
+      color: rgba(255, 255, 255, .72);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .info-card strong {
+      display: block;
+      line-height: 1.35;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+      gap: clamp(1rem, 2.8vw, 2rem);
+      width: 100%;
+      max-width: var(--content-width);
+      margin: -1.4rem auto 0;
+      padding: 0 clamp(.8rem, 2.5vw, 1.5rem) 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-height) + 1rem);
+      align-self: start;
+      min-width: 0;
+      max-height: calc(100vh - var(--topbar-height) - 2rem);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: .85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .sidebar::before {
+      content: "Course navigation";
+      display: block;
+      margin: .2rem .35rem .75rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: .8rem;
+      padding: .72rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: inset 0 1px 2px rgba(53, 45, 53, .04);
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .search::placeholder {
+      color: var(--muted);
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      background: var(--panel-solid);
+      box-shadow: 0 0 0 4px rgba(150, 0, 48, .11);
+      outline: 0;
+    }
+
+    .nav-links {
+      display: grid;
+      gap: .2rem;
+    }
+
+    .nav-links a {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      align-items: start;
+      gap: .55rem;
+      min-width: 0;
+      padding: .58rem .62rem;
+      border-radius: .72rem;
+      color: var(--text);
+      font-size: .9rem;
+      line-height: 1.35;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: background .16s ease, color .16s ease, transform .16s ease;
+    }
+
+    .nav-links a span {
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: .5rem;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover {
+      transform: translateX(2px);
+      background: var(--soft);
+      color: var(--accent-deep);
+    }
+
+    .nav-links a.active {
+      background: linear-gradient(135deg, var(--soft), var(--soft-strong));
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .nav-links a.active span {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric,
+    .tool-card,
+    .syllabus-section {
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+
+    .metric {
+      position: relative;
+      min-height: 118px;
+      padding: 1.1rem 1.15rem 1rem;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--burgundy), #d6a5b7);
+    }
+
+    .metric::after {
+      content: "";
+      position: absolute;
+      width: 7rem;
+      height: 7rem;
+      right: -3.3rem;
+      bottom: -4.2rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 50%;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--accent-deep);
+      font-size: clamp(1.08rem, 2.1vw, 1.38rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .metric small {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .syllabus-section {
+      margin-bottom: .85rem;
+      overflow: hidden;
+      border-radius: var(--radius);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .syllabus-section:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 32px rgba(58, 47, 57, .10);
+    }
+
+    .section-toggle {
+      display: grid;
+      grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .85rem;
+      width: 100%;
+      min-height: 68px;
+      padding: .95rem 1.05rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .section-toggle:hover {
+      background: linear-gradient(90deg, var(--soft), transparent 78%);
+    }
+
+    .section-number {
+      display: grid;
+      place-items: center;
+      width: 2.45rem;
+      height: 2.45rem;
+      border-radius: .8rem;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--und-white);
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(150, 0, 48, .22);
+    }
+
+    .section-title {
+      min-width: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -.012em;
+      overflow-wrap: anywhere;
+    }
+
+    .chevron {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--accent-dark);
+      font-size: 1.12rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .section-toggle[aria-expanded="false"] .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-toggle[aria-expanded="true"] {
+      background: linear-gradient(90deg, var(--soft), transparent 82%);
+    }
+
+    .section-toggle[aria-expanded="true"] .chevron {
+      background: var(--soft-strong);
+    }
+
+    .section-content {
+      min-width: 0;
+      padding: .15rem 1.45rem 1.45rem 4.55rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      animation: contentReveal .22s ease;
+    }
+
+    @keyframes contentReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-content p {
+      margin: .68rem 0;
+    }
+
+    .section-content ol {
+      padding-left: 1.35rem;
+    }
+
+    .section-content li {
+      margin: .38rem 0;
+      padding-left: .22rem;
+    }
+
+    .section-content h3 {
+      margin: 1.55rem 0 .5rem;
+      padding-top: .3rem;
+      color: var(--accent-deep);
+      line-height: 1.38;
+      letter-spacing: -.01em;
+    }
+
+    .section-content h3:first-child {
+      margin-top: .55rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .tool-card {
+      padding: 1rem;
+      border-radius: var(--radius);
+    }
+
+    .tool-card h2 {
+      margin: .1rem 0 .8rem;
+      font-size: 1.15rem;
+    }
+
+    .grade-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(86px, 110px);
+      align-items: center;
+      gap: .7rem;
+      margin: .45rem 0;
+    }
+
+    .grade-row input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: .55rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: .7rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .result {
+      margin-top: .8rem;
+      padding: .9rem;
+      border-left: 5px solid var(--burgundy);
+      border-radius: .6rem;
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .notice {
+      position: relative;
+      margin-top: 1.15rem;
+      padding: 1.15rem 1.2rem 1.15rem 1.35rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--panel), var(--soft));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark));
+    }
+
+    footer {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: .9rem clamp(.8rem, 2.5vw, 1.5rem) 3.2rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: right;
+    }
+
+    mark {
+      background: var(--focus-color);
+      color: var(--und-black);
+    }
+
+    .read-aloud-status {
+      flex: 1 1 100%;
+      min-height: 1.4em;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    mark.search-highlight {
+      background: #f4c7d8;
+      color: #000000;
+      padding: 0 .08em;
+      border-radius: .12em;
+    }
+
+    @media screen and (max-width: 1120px) {
+      .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .layout {
+        grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .topbar {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        min-height: 0;
+      }
+
+      /* Avoid a non-scrolling overflow ancestor interfering with sticky positioning. */
+      @supports (overflow: clip) {
+        body { overflow-x: clip; }
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: -1rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .nav-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      body {
+        font-size: 15.5px;
+      }
+
+      .topbar {
+        align-items: center;
+        gap: .35rem;
+        padding: .5rem .65rem;
+      }
+
+      .brand {
+        flex-basis: 100%;
+        padding-bottom: .2rem;
+      }
+
+      .progress-wrap {
+        display: none;
+      }
+
+      .topbar .icon-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: .85rem;
+        line-height: 1.25;
+        padding: .4rem .5rem;
+        border-radius: .8rem;
+        white-space: normal;
+      }
+
+      .hero {
+        padding: 2.7rem 1rem 2.5rem;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 12vw, 3.25rem);
+      }
+
+      .info-grid,
+      .quick-grid,
+      .nav-links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .info-card {
+        min-height: 0;
+      }
+
+      .layout {
+        padding-inline: .65rem;
+      }
+
+      .section-toggle {
+        grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+        gap: .65rem;
+        padding: .82rem;
+      }
+
+      .section-number {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: .7rem;
+      }
+
+      .section-content {
+        padding: .05rem .95rem 1.1rem;
+      }
+
+      .grade-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .3rem;
+      }
+
+      footer {
+        text-align: left;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .layout {
+        padding-inline: .5rem;
+      }
+
+      .topbar .icon-btn {
+        width: auto;
+        flex-basis: auto;
+      }
+
+      .kicker {
+        font-size: .68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    
+  
+    /* Progressive enhancement, readable tables, and small-screen layouts. */
+    .topbar { background: var(--panel-solid); background: color-mix(in srgb, var(--panel-solid) 94%, transparent); }
+    .nav-links a.active span { background: var(--burgundy-dark); color: #fff; }
+    [data-theme="dark"] .nav-links a.active span { background: #ffc0d4; color: #381520; }
+    .section-heading { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; }
+    .skip-link { position: absolute; left: .7rem; top: .5rem; z-index: 100; padding: .75rem; background: var(--panel-solid); transform: translateY(-180%); }
+    .skip-link:focus { transform: none; }
+    .table-wrap { max-width: 100%; overflow-x: auto; margin: .85rem 0 1rem; border: 1px solid var(--border); border-radius: .75rem; }
+    .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.5; }
+    th, td { padding: .72rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); overflow-wrap: break-word; word-break: normal; }
+    thead th { background: var(--soft-strong); color: var(--accent-deep); font-weight: 750; }
+    tbody th { font-weight: 700; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.module-row th { background: var(--soft); color: var(--accent-deep); font-weight: 750; }
+    tr.break-row td { color: var(--muted); font-style: italic; }
+    .schedule-table th:first-child, .schedule-table td:first-child { width: 4.5rem; }
+    .schedule-table th:nth-child(2), .schedule-table td:nth-child(2) { width: 6rem; }
+    .schedule-table td:nth-child(4), .schedule-table td:nth-child(5) { white-space: normal; }
+    .fine-print { font-size: .9rem; color: var(--muted); }
+    .no-js .js-only { display: none !important; }
+    .no-js .section-content { display: block !important; }
+    .no-js .chevron { display: none; }
+    .no-js .section-toggle { cursor: default; }
+    .read-aloud-status:empty { display: none; }
+    .search-status { color: var(--muted); font-size: .85rem; margin: -.4rem 0 .6rem; }
+    .search-status:empty { display: none; }
+    .focus-note { border-left: 4px solid var(--accent); background: var(--soft); border-radius: .4rem; padding: .65rem .85rem; }
+    .section-content ul { padding-left: 1.35rem; }
+    .section-content h4 { margin: 1.1rem 0 .3rem; color: var(--accent-deep); }
+    @media screen and (max-width: 820px) {
+      .section-content { padding-left: 1.2rem; }
+      .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--panel-solid); }
+    }
+    @media screen and (max-width: 600px) {
+      .section-content { padding-left: .95rem; }
+      th, td { padding: .58rem .55rem; }
+    }
+    
+
+    /* Table layout: keep short columns legible and reserve space for content. */
+    .table-wrap { border-color: var(--border); }
+    .table-wrap:focus-visible { outline-offset: 2px; }
+    table th, table td { word-break: normal; overflow-wrap: break-word; hyphens: none; }
+    table thead th { line-height: 1.35; overflow-wrap: normal; }
+    table tbody tr:not(.module-row):not(.break-row):nth-child(even) { background: var(--bg-elevated); }
+    .objective-table, .schedule-table { table-layout: fixed; min-width: 0; }
+    .objective-table thead th:nth-child(1) { width: 8%; white-space: nowrap; }
+    .objective-table thead th:nth-child(2) { width: 92%; }
+    .objective-table :is(th,td):nth-child(1) { text-align: center; white-space: nowrap; }
+    .schedule-table thead th:nth-child(1) { width: 11%; }
+    .schedule-table thead th:nth-child(2) { width: 15%; }
+    .schedule-table thead th:nth-child(3) { width: 38%; }
+    .schedule-table thead th:nth-child(4) { width: 19%; }
+    .schedule-table thead th:nth-child(5) { width: 17%; }
+    .schedule-table tbody td:nth-child(1),
+    .schedule-table tbody td:nth-child(2) { width: auto; }
+    .schedule-table tbody td:nth-child(1) { text-align: center; }
+    .schedule-table tbody td:nth-child(2) { white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere; word-break: normal; }
+    .objective-table td, .objective-table th,
+    .schedule-table td, .schedule-table th { padding: .65rem .72rem; }
+
+    /* Present multi-column tables as labeled rows when the display is narrow. */
+    @media screen and (max-width: 1050px) {
+      .objective-table, .schedule-table { display: block; width: 100%; min-width: 0; }
+      .objective-table thead, .schedule-table thead {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+        white-space: nowrap; border: 0;
+      }
+      .objective-table tbody, .schedule-table tbody,
+      .objective-table tr, .schedule-table tr { display: block; width: 100%; }
+      .objective-table tr, .schedule-table tr {
+        border-bottom: 1px solid var(--border); padding: .65rem .7rem;
+      }
+      .objective-table tr:last-child, .schedule-table tr:last-child { border-bottom: 0; }
+      .objective-table td, .schedule-table td, .schedule-table th {
+        display: grid; grid-template-columns: minmax(6rem, 26%) minmax(0, 1fr);
+        align-items: start; gap: .65rem; width: auto !important;
+        border: 0; padding: .23rem .25rem; white-space: normal !important;
+        text-align: left !important; overflow-wrap: break-word;
+      }
+      .objective-table td::before, .schedule-table td::before {
+        content: attr(data-label); color: var(--muted); font-weight: 700;
+        font-size: .84rem; line-height: 1.4; overflow-wrap: break-word;
+      }
+      .schedule-table .module-row { background: var(--soft); }
+      .schedule-table .module-row th { display: block; padding: .25rem; }
+      .objective-table tr td:nth-child(2),
+      .schedule-table tr td:nth-child(3) { font-weight: 600; }
+    }
+    @media screen and (max-width: 420px) {
+      .objective-table td, .schedule-table td {
+        grid-template-columns: minmax(5.2rem, 33%) minmax(0,1fr);
+        gap: .5rem; padding-inline: 0;
+      }
+      .objective-table tr, .schedule-table tr { padding-inline: .55rem; }
+    }
+
+    /* PRINT: US Letter, portrait. All content is shown, independent of search,
+       collapsed sections and current theme. No interactive controls are printed. */
+    @page { size: letter portrait; margin: 0.62in 0.65in 0.65in; }
+    @media print {
+      :root, [data-theme="dark"] {
+        --text:#171717; --muted:#424242; --accent:#780026;
+        --accent-dark:#780026; --accent-deep:#59001d;
+        --soft:#f6f0f3; --soft-strong:#eee0e7; --border:#c9c9c9;
+        --border-strong:#a5a5a5; --panel:#fff; --panel-solid:#fff;
+        --bg:#fff; --bg-elevated:#fff; --topbar-height:0px;
+      }
+      html { color-scheme: light; scroll-padding-top: 0; }
+      html, body { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0 !important; overflow: visible !important; background: #fff !important; color: #171717 !important; }
+      body { font: 10.5pt/1.45 Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; filter: none !important; }
+      body::before, .topbar, .sidebar, .tools-grid, .skip-link, .search-status,
+      .chevron, .hero::before, .hero::after, .metric::before, .metric::after,
+      .notice::before { display: none !important; }
+      .hero { display: block; padding: 0 0 9pt !important; margin: 0 0 12pt;
+        overflow: visible; color: #171717 !important; background: #fff !important;
+        border: 0; border-bottom: 2pt solid #960030; break-inside: avoid; page-break-inside: avoid; }
+      .hero-inner { max-width: none; width: auto; }
+      .kicker { display: block; color: #555; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 9pt; letter-spacing: .02em; }
+      .hero h1 { color: #59001d; font-size: 24pt; letter-spacing: -.025em; font-weight: 800; margin: 4pt 0 9pt; line-height: 1.1; }
+      .info-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: 5pt; }
+      .info-card { min-height: 0; padding: 5pt 7pt; border: 1px solid #ccc; border-radius: 3pt;
+        background: #fff !important; color: #171717 !important; font-size: 9.5pt; }
+      .info-card small { color: #555 !important; font-size: 8pt; margin-bottom: 2pt; }
+      .info-card strong, .info-card a { color: #171717 !important; overflow-wrap: break-word; }
+      .layout, main { display: block; min-width: 0; max-width: none; width: auto; margin: 0 !important; padding: 0 !important; position: static; overflow: visible; }
+      .quick-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5pt; margin: 0 0 12pt; break-inside: avoid; page-break-inside: avoid; }
+      .metric { min-height: 0; overflow: visible; padding: 6pt; border: 1px solid #ccc; border-radius: 3pt; background: #fff !important; }
+      .metric strong { font-size: 10pt; line-height: 1.25; margin: 0 0 2pt; color: #59001d; }
+      .metric small { font-size: 9pt; color: #444; }
+      .syllabus-section, .syllabus-section.hidden {
+        display: block !important; background: #fff !important; border: 0; border-radius: 0;
+        overflow: visible !important; margin: 0 0 10pt; padding: 0; break-inside: auto; page-break-inside: auto;
+      }
+      .section-heading { break-after: avoid; page-break-after: avoid; margin: 10pt 0 5pt; padding: 0 0 3pt; border-bottom: 1pt solid #cebdc6; }
+      .section-toggle, .section-toggle[aria-expanded] {
+        display: block !important; text-align: left; min-height: 0; padding: 0;
+        background: transparent !important; color: #171717 !important; line-height: 1.25;
+      }
+      .section-number { display: inline; width: auto; height: auto; padding: 0; border: none; border-radius: 0; margin-right: 5pt; background: transparent !important; color: #780026; font-size: 12pt; }
+      .section-title { display: inline; font-size: 13pt; font-weight: 750; letter-spacing: 0; color: #171717; }
+      .section-content, .section-content.hidden {
+        display: block !important; padding: 0 !important; overflow: visible !important; color: #171717 !important;
+        break-inside: auto; page-break-inside: auto; overflow-wrap: break-word;
+      }
+      .section-content p { margin: 4pt 0 6pt; orphans: 3; widows: 3; }
+      .section-content h3, .section-content h4 { color: #59001d; margin: 9pt 0 4pt; padding: 0;
+        font-size: 11.5pt; line-height: 1.3; break-after: avoid; page-break-after: avoid; }
+      .section-content ul, .section-content ol { margin: 4pt 0 6pt; padding-left: 16pt; }
+      .section-content li { margin: 2pt 0; padding: 0; orphans: 2; widows: 2; }
+      .fine-print { font-size: 9.5pt; }
+      .table-wrap { display: block; overflow: visible !important; border: 0 !important; border-radius: 0; margin: 6pt 0 9pt; break-inside: auto; page-break-inside: auto; }
+      table, .objective-table, .schedule-table { display: table !important; width: 100% !important; min-width: 0 !important; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.5pt; line-height: 1.35; }
+      table:not(.objective-table):not(.schedule-table) { table-layout: auto; }
+      table thead, .objective-table thead, .schedule-table thead { display: table-header-group !important; position: static; width: auto; height: auto; clip: auto; clip-path: none; white-space: normal; overflow: visible; }
+      table tbody, .objective-table tbody, .schedule-table tbody { display: table-row-group; width: auto; }
+      table tr, .objective-table tr, .schedule-table tr { display: table-row !important; width: auto; padding: 0; break-inside: avoid; page-break-inside: avoid; }
+      table th, table td, .objective-table th, .objective-table td, .schedule-table th, .schedule-table td {
+        display: table-cell !important; vertical-align: top; padding: 4pt 5pt; border: .5pt solid #c9c9c9 !important;
+        white-space: normal; overflow-wrap: break-word; word-break: normal; color: #171717; font-weight: normal;
+      }
+      table thead th { font-weight: 700 !important; background: #eee0e7 !important; color: #59001d !important; overflow-wrap: normal; }
+      .objective-table thead th:nth-child(1) { width: 8%; white-space: nowrap; }
+      .objective-table thead th:nth-child(2) { width: 92%; }
+      .schedule-table thead th:nth-child(1) { width: 11%; }
+      .schedule-table thead th:nth-child(2) { width: 15%; }
+      .schedule-table thead th:nth-child(3) { width: 38%; }
+      .schedule-table thead th:nth-child(4) { width: 19%; }
+      .schedule-table thead th:nth-child(5) { width: 17%; }
+      .objective-table td::before, .schedule-table td::before, .schedule-table th::before { content: none !important; display: none !important; }
+      .module-row, .module-row th { background: #f6f0f3 !important; color: #59001d !important; font-weight: 700 !important; break-after: avoid; page-break-after: avoid; }
+      mark.search-highlight { background: transparent !important; color: inherit !important; padding: 0; }
+      a { color: #585858 !important; text-decoration: underline; overflow-wrap: anywhere; }
+      .notice { margin: 8pt 0 0; padding: 6pt 8pt; border: 1px solid #ccc; border-radius: 0; background: #fff !important; overflow: visible; break-inside: avoid; page-break-inside: avoid; }
+      footer { padding: 5pt 0 0; margin: 5pt 0 0; text-align: right; border-top: 1px solid #ccc; font-size: 9pt; color: #555; }
+    }
+
+    /* CSD 422 calendar: real merged week cells, compact dates, and readable exam rows. */
+    .hero h1 { max-width: 1100px; font-size: clamp(2.15rem, 5.5vw, 4.65rem); }
+    .hero-subtitle { margin: -.3rem 0 0; color: rgba(255,255,255,.92); font-size: 1.08rem; }
+    .calendar-meta { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; padding: .85rem 1rem; margin: .6rem 0 1rem; border-radius: .7rem; border: 1px solid var(--border); background: var(--bg-elevated); }
+    .calendar-meta > div { min-width:0; }
+    .calendar-meta strong { display:block; font-size:.78rem; color:var(--muted); }
+    .schedule-table thead th:nth-child(1) { width: 9%; }
+    .schedule-table thead th:nth-child(2) { width: 12%; }
+    .schedule-table thead th:nth-child(3) { width: 15%; }
+    .schedule-table thead th:nth-child(4) { width: 11%; }
+    .schedule-table thead th:nth-child(5) { width: 53%; }
+    .schedule-table .week-cell { text-align:center; vertical-align:middle; font-weight:750; background:var(--soft); border-right:1px solid var(--border); color:var(--accent-deep); }
+    .schedule-table td.session-cell { text-align:center; font-variant-numeric:tabular-nums; }
+    .schedule-table .calendar-date,.schedule-table .calendar-day { white-space:nowrap; }
+    .schedule-table .exam-row td { color:var(--accent-dark); font-weight:750; background:var(--soft-strong); }
+    .schedule-table .review-row td:last-child { color:var(--accent-dark); font-weight:650; }
+    .schedule-table .break-row td:last-child { color:var(--muted); }
+    .schedule-table .week-start:not(.module-row) > * { border-top: 1px solid var(--border-strong); }
+    .schedule-table .module-row th { border-top: 2px solid var(--accent); padding: .7rem .75rem; }
+    @media screen and (max-width:1050px) {
+      .schedule-table { display:table; min-width:500px; width:100%; }
+      .schedule-table thead { display:table-header-group; position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; white-space:normal; }
+      .schedule-table tbody { display:table-row-group; width:auto; }
+      .schedule-table tr { display:table-row; width:auto; padding:0; }
+      .schedule-table th,.schedule-table td { display:table-cell; padding:.55rem .45rem; width:auto!important; border-bottom:1px solid var(--border); font-size:.87rem; }
+      .schedule-table .module-row th { display:table-cell; }
+      .schedule-table td::before,.schedule-table th::before { display:none; content:none; }
+      .schedule-table td.session-cell { text-align:center!important; }
+      .schedule-table .week-cell { text-align:center!important; vertical-align:middle; }
+      .schedule-table td.calendar-date,.schedule-table td.calendar-day { white-space:nowrap!important; }
+    }
+    @media screen and (max-width:600px) {
+      .calendar-meta { grid-template-columns:1fr; }
+    }
+    @media print {
+      .hero h1 { max-width:none; font-size:24pt; }
+      .hero-subtitle { color:#555!important; font-size:10pt; margin:0 0 8pt; }
+      .calendar-meta { gap:4pt 12pt; padding:5pt 7pt; margin:5pt 0; background:#fff; font-size:9.5pt; break-inside:avoid; }
+      .calendar-meta strong { font-size:8.5pt; }
+      .schedule-table { min-width:0!important; }
+      .schedule-table .week-cell { vertical-align:middle; text-align:center; font-weight:700; background:#f6f0f3!important; }
+      .schedule-table .exam-row td { color:#780026!important; background:#eee0e7!important; font-weight:700!important; }
+      .schedule-table .review-row td:last-child { color:#780026!important; font-weight:700!important; }
+      .schedule-table .break-row td:last-child { color:#555!important; }
+      .schedule-table tr.module-row { break-after:avoid; }
+    }
+</style>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to syllabus content</a>
+<header class="topbar">
+    <div class="brand">CSD 422 Neuroanatomy</div>
+    <div aria-hidden="true" class="progress-wrap js-only"><div class="progress-bar" id="progressBar"></div></div>
+    <button class="icon-btn js-only" id="expandAll" type="button">Expand all</button>
+    <button aria-label="Toggle dark mode" aria-pressed="false" class="icon-btn js-only" id="themeToggle" type="button">◐</button>
+    <button class="icon-btn js-only" id="printBtn" type="button">Print</button>
+    <button class="icon-btn js-only" id="readSelectionBtn" type="button">Read selected text</button>
+    <button class="icon-btn hidden js-only" id="pauseResumeBtn" type="button">Pause</button>
+    <button class="icon-btn hidden js-only" id="stopReadingBtn" type="button">Stop</button>
+    <div aria-live="polite" class="read-aloud-status" id="readAloudStatus"></div>
+</header>
+<section class="hero" aria-labelledby="course-title">
+    <div class="hero-inner">
+        <div class="kicker">University of North Dakota <span id="termLabel">• Spring 2027</span></div>
+        <h1 id="course-title">CSD 422: Neuroanatomy of Communication Disorders</h1>
+        <p class="hero-subtitle"><em>“You are your synapses. They are who you are.”</em> — Joseph LeDoux</p>
+        <div class="info-grid">
+            <div class="info-card"><small>Instructor</small><strong>Shahryar Zainaee, Ph.D.</strong></div>
+            <div class="info-card"><small>Meeting</small><strong id="meetingLabel">Mon, Wed &amp; Fri, 1:25–2:15 PM</strong></div>
+            <div class="info-card"><small>Location</small><strong id="locationLabel">Gamble Hall, Room 235</strong></div>
+            <div class="info-card"><small>Email</small><strong><a href="mailto:Shahryar.zainaee@und.edu" style="color:white">Send email to instructor</a></strong></div>
+            <div class="info-card"><small>Office hours</small><strong id="officeHoursLabel">TBD</strong></div>
+        </div>
+    </div>
+</section>
+<div class="layout">
+    <aside class="sidebar">
+        <input aria-label="Search syllabus" class="search js-only" id="sectionSearch" placeholder="Search in syllabus…" type="search">
+        <div class="search-status js-only" role="status" id="searchStatus"></div>
+        <nav aria-label="Syllabus sections" class="nav-links"><a data-nav="section-1" href="#section-1"><span aria-hidden="true">1</span>Purpose and Description</a><a data-nav="section-2" href="#section-2"><span aria-hidden="true">2</span>Learning Outcomes</a><a data-nav="section-3" href="#section-3"><span aria-hidden="true">3</span>Course Calendar</a><a data-nav="section-4" href="#section-4"><span aria-hidden="true">4</span>Materials – Optional Textbooks</a><a data-nav="section-5" href="#section-5"><span aria-hidden="true">5</span>Exams</a><a data-nav="section-6" href="#section-6"><span aria-hidden="true">6</span>Assignments</a><a data-nav="section-7" href="#section-7"><span aria-hidden="true">7</span>Grading</a><a data-nav="section-8" href="#section-8"><span aria-hidden="true">8</span>Attendance</a><a data-nav="section-9" href="#section-9"><span aria-hidden="true">9</span>Class Disruptions</a><a data-nav="section-10" href="#section-10"><span aria-hidden="true">10</span>How to Succeed in This Course</a><a data-nav="section-11" href="#section-11"><span aria-hidden="true">11</span>My Teaching Philosophy</a><a data-nav="section-12" href="#section-12"><span aria-hidden="true">12</span>Technical Requirements and Assistance</a><a data-nav="section-13" href="#section-13"><span aria-hidden="true">13</span>Student Resources</a><a data-nav="section-14" href="#section-14"><span aria-hidden="true">14</span>University of North Dakota Policies &amp; Resources</a></nav>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <div class="quick-grid">
+        <div class="metric"><span><strong>Exams · 60%</strong><small>3 non-cumulative exams, 20% each</small></span></div>
+        <div class="metric"><span><strong>Attendance · 20%</strong><small>Regular class attendance</small></span></div>
+        <div class="metric"><span><strong>Assignments · 20%</strong><small>Learning and application of course content</small></span></div>
+      </div>
+      <section class="syllabus-section searchable" data-title="Purpose and Description" id="section-1">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-1" class="section-toggle" type="button"><span class="section-number">1</span><span class="section-title">Purpose and Description</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-1"><p>This syllabus outlines the policies, expectations, and procedures for this course. Please review it carefully and stay informed of any changes communicated through Blackboard.</p>
+<p>CSD 422 is an undergraduate introduction to the structure and function of the human nervous system, with particular attention to the neuroanatomical and neurophysiological foundations of communication and swallowing. The course examines the general organization of the nervous system, key neural structures and pathways, and the effects of neurological damage or dysfunction. Students will connect anatomical knowledge to neural function and clinical manifestations relevant to communication sciences and disorders.</p>
+<p><strong>Prerequisite:</strong> CSD 231 - Anatomy and Physiology of the Speech and Hearing Mechanism</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Learning Outcomes" id="section-2">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-2" class="section-toggle" type="button"><span class="section-number">2</span><span class="section-title">Learning Outcomes</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-2"><p>Upon successful completion of this course, students will be able to:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Course learning objectives table"><table class="objective-table"><thead><tr><th scope="col">No.</th><th scope="col">Course learning objective</th></tr></thead><tbody><tr><td data-label="No.">1</td><td data-label="Course learning objective">Identify and describe the major structures and organizational divisions of the human nervous system using appropriate neuroanatomical terminology.</td></tr><tr><td data-label="No.">2</td><td data-label="Course learning objective">Describe the anatomical organization, connections, and functions of major neural structures and systems.</td></tr><tr><td data-label="No.">3</td><td data-label="Course learning objective">Explain the general organization and functions of cranial nerves and their relevance to communication and swallowing.</td></tr><tr><td data-label="No.">4</td><td data-label="Course learning objective">Describe the major systems involved in protecting, supporting, and maintaining neural function.</td></tr><tr><td data-label="No.">5</td><td data-label="Course learning objective">Explain the fundamental neurological bases of communication and swallowing.</td></tr><tr><td data-label="No.">6</td><td data-label="Course learning objective">Explain how neurological damage or dysfunction may affect neural function, behavior, communication, and swallowing.</td></tr><tr><td data-label="No.">7</td><td data-label="Course learning objective">Apply foundational knowledge of neuroanatomy and neurophysiology to explain neurological and clinical manifestations.</td></tr></tbody></table></div></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Course Calendar" id="section-3">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-3" class="section-toggle" type="button"><span class="section-number">3</span><span class="section-title">Course Calendar</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-3"><p>Class lectures and discussions are guided by the course learning outcomes. Regular instructional meetings may include lectures, demonstrations, clinical examples, and activities. Students are expected to review lecture material regularly and participate in class discussions. Dedicated review sessions precede each exam.</p>
+<p>Topic sequencing within each section may vary as the semester progresses.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Course calendar">
+<table class="schedule-table" id="course-schedule">
+<thead><tr><th scope="col">Week</th><th scope="col">Session</th><th scope="col">Date</th><th scope="col">Day</th><th scope="col">Topic / Notes</th></tr></thead><tbody id="schedule-body"><tr class="module-row"><th colspan="5" scope="colgroup">Section I – Foundations, Central Nervous System, and Neural Control</th></tr><tr class="break-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">1</th><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Jan 11</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes">No class – Semester begins at 4 PM</td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">1</td><td class="calendar-date" data-label="Date">Jan 13</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">2</td><td class="calendar-date" data-label="Date">Jan 15</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="break-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">2</th><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Jan 18</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes">No class – MLK Day</td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">3</td><td class="calendar-date" data-label="Date">Jan 20</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">4</td><td class="calendar-date" data-label="Date">Jan 22</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">3</th><td class="session-cell" data-label="Session">5</td><td class="calendar-date" data-label="Date">Jan 25</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">6</td><td class="calendar-date" data-label="Date">Jan 27</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">7</td><td class="calendar-date" data-label="Date">Jan 29</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">4</th><td class="session-cell" data-label="Session">8</td><td class="calendar-date" data-label="Date">Feb 1</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">9</td><td class="calendar-date" data-label="Date">Feb 3</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">10</td><td class="calendar-date" data-label="Date">Feb 5</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">5</th><td class="session-cell" data-label="Session">11</td><td class="calendar-date" data-label="Date">Feb 8</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">12</td><td class="calendar-date" data-label="Date">Feb 10</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">13</td><td class="calendar-date" data-label="Date">Feb 12</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="break-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">6</th><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Feb 15</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes">No class – Presidents’ Day</td></tr><tr class="review-row"><td class="session-cell" data-label="Session">14</td><td class="calendar-date" data-label="Date">Feb 17</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes">Exam 1 review</td></tr><tr class="exam-row"><td class="session-cell" data-label="Session">15</td><td class="calendar-date" data-label="Date">Feb 19</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes">EXAM 1</td></tr><tr class="module-row"><th colspan="5" scope="colgroup">Section II – Cranial Nerves and Associated Sensory and Motor Systems</th></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">7</th><td class="session-cell" data-label="Session">16</td><td class="calendar-date" data-label="Date">Feb 22</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">17</td><td class="calendar-date" data-label="Date">Feb 24</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">18</td><td class="calendar-date" data-label="Date">Feb 26</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">8</th><td class="session-cell" data-label="Session">19</td><td class="calendar-date" data-label="Date">Mar 1</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">20</td><td class="calendar-date" data-label="Date">Mar 3</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">21</td><td class="calendar-date" data-label="Date">Mar 5</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="break-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">9</th><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Mar 8</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes">Spring break</td></tr><tr class="break-row"><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Mar 10</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes">Spring break</td></tr><tr class="break-row"><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Mar 12</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes">Spring break</td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">10</th><td class="session-cell" data-label="Session">22</td><td class="calendar-date" data-label="Date">Mar 15</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">23</td><td class="calendar-date" data-label="Date">Mar 17</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">24</td><td class="calendar-date" data-label="Date">Mar 19</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">11</th><td class="session-cell" data-label="Session">25</td><td class="calendar-date" data-label="Date">Mar 22</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">26</td><td class="calendar-date" data-label="Date">Mar 24</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="break-row"><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Mar 26</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes">No class – Holiday break</td></tr><tr class="break-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">12</th><td class="session-cell" data-label="Session">—</td><td class="calendar-date" data-label="Date">Mar 29</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes">No class – Holiday break</td></tr><tr class="review-row"><td class="session-cell" data-label="Session">27</td><td class="calendar-date" data-label="Date">Mar 31</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes">Exam 2 review</td></tr><tr class="exam-row"><td class="session-cell" data-label="Session">28</td><td class="calendar-date" data-label="Date">Apr 2</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes">EXAM 2</td></tr><tr class="module-row"><th colspan="5" scope="colgroup">Section III – Brain Support Systems and Integrated Functional Neuroanatomy</th></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">13</th><td class="session-cell" data-label="Session">29</td><td class="calendar-date" data-label="Date">Apr 5</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">30</td><td class="calendar-date" data-label="Date">Apr 7</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">31</td><td class="calendar-date" data-label="Date">Apr 9</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">14</th><td class="session-cell" data-label="Session">32</td><td class="calendar-date" data-label="Date">Apr 12</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">33</td><td class="calendar-date" data-label="Date">Apr 14</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">34</td><td class="calendar-date" data-label="Date">Apr 16</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">15</th><td class="session-cell" data-label="Session">35</td><td class="calendar-date" data-label="Date">Apr 19</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">36</td><td class="calendar-date" data-label="Date">Apr 21</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">37</td><td class="calendar-date" data-label="Date">Apr 23</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="3" data-label="Week">16</th><td class="session-cell" data-label="Session">38</td><td class="calendar-date" data-label="Date">Apr 26</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">39</td><td class="calendar-date" data-label="Date">Apr 28</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row"><td class="session-cell" data-label="Session">40</td><td class="calendar-date" data-label="Date">Apr 30</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="lecture-row week-start"><th class="week-cell" scope="rowgroup" rowspan="2" data-label="Week">17</th><td class="session-cell" data-label="Session">41</td><td class="calendar-date" data-label="Date">May 3</td><td class="calendar-day" data-label="Day">Mon</td><td class="calendar-note" data-label="Topic / Notes"></td></tr><tr class="review-row"><td class="session-cell" data-label="Session">42</td><td class="calendar-date" data-label="Date">May 5</td><td class="calendar-day" data-label="Day">Wed</td><td class="calendar-note" data-label="Topic / Notes">Exam 3 review</td></tr><tr class="exam-row week-start"><th class="week-cell" scope="rowgroup" rowspan="1" data-label="Week">18</th><td class="session-cell" data-label="Session">43</td><td class="calendar-date" data-label="Date">May 14</td><td class="calendar-day" data-label="Day">Fri</td><td class="calendar-note" data-label="Topic / Notes">EXAM 3 (1:00–3:00 PM)</td></tr></tbody></table></div>
+<p class="fine-print">The dates and pacing may be adjusted as needed. Changes will be communicated through Blackboard. University holidays and breaks follow the <a href="https://und.edu/one-stop/academic-calendar/undergraduate.html" target="_blank" rel="noopener noreferrer">UND academic calendar</a>; the final exam time follows the <a href="https://und.edu/academics/registrar/final-exam-schedule.html" target="_blank" rel="noopener noreferrer">UND final exam schedule</a>.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Materials – Optional Textbooks" id="section-4">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-4" class="section-toggle" type="button"><span class="section-number">4</span><span class="section-title">Materials – Optional Textbooks</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-4"><p>Lecture materials, assignment instructions, and additional resources will be provided through Blackboard. The primary textbook and supplementary references listed below are optional. The course is not limited to these materials.</p>
+<h3>Primary optional textbook</h3>
+<p>Bhatnagar, S. C., Ramanathan, P., &amp; Hacein-Bey, L. (2024). <em>Neuroscience for Communicative Disorders</em> (6th ed.). Wolters Kluwer.</p>
+<p>ISBN: 978-1-97519-723-0. <a href="https://shop.lww.com/p/9781975197230" target="_blank" rel="noopener noreferrer">Publisher’s website</a></p>
+<h3>Supplementary references</h3>
+<p>Mancall, E. L., &amp; Brock, D. G. (2011). <em>Gray’s Clinical Neuroanatomy: The Anatomic Basis for Clinical Neuroscience</em> (1st ed.). Saunders.</p>
+<p>ISBN: 978-1-4160-4705-6. <a href="https://shop.elsevier.com/books/grays-clinical-neuroanatomy/mancall/978-1-4160-4705-6" target="_blank" rel="noopener noreferrer">Publisher’s website</a></p>
+<p>Schröder, H., de Vos, R. A. I., Huggenberger, S., Müller-Thomsen, L., Rozemuller, A., Hedayat, F., &amp; Moser, N. (2023). <em>The Human Brainstem: Anatomy and Pathology</em> (1st ed.). Springer.</p>
+<p>ISBN: 978-3-030-89979-0. <a href="https://link.springer.com/book/10.1007/978-3-030-89980-6" target="_blank" rel="noopener noreferrer">Publisher’s website</a></p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Exams" id="section-5">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-5" class="section-toggle" type="button"><span class="section-number">5</span><span class="section-title">Exams</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-5"><p>There are three non-cumulative examinations, each worth 20% of the overall course grade (60% total). Each exam assesses the content covered in its respective course section. A review session is scheduled before each examination.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Examination schedule"><table class=""><thead><tr><th scope="col">Exam</th><th scope="col">Weight</th></tr></thead><tbody><tr><td data-label="Exam">Exam 1</td><td data-label="Weight">20%</td></tr><tr><td data-label="Exam">Exam 2</td><td data-label="Weight">20%</td></tr><tr><td data-label="Exam">Exam 3 (Final)</td><td data-label="Weight">20%</td></tr></tbody></table></div><p>Exams may assess anatomical knowledge, conceptual understanding, and the application of neuroanatomical knowledge to clinical manifestations. Examination format, duration, permitted resources, and related instructions will be communicated through Blackboard. If you anticipate missing an exam, contact the instructor as soon as possible to discuss applicable arrangements.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Assignments" id="section-6">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-6" class="section-toggle" type="button"><span class="section-number">6</span><span class="section-title">Assignments</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-6"><p>Assignments account for 20% of the overall course grade. They are intended to reinforce course content and help students apply their knowledge of neuroanatomy and neurophysiology.</p>
+<p>Assignments may include identification of neural structures, interpretation of diagrams, comparisons of typical and atypical neural function, and application of knowledge to clinical examples. Assignment-specific instructions, due dates, and grading criteria will be provided through Blackboard.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Grading" id="section-7">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-7" class="section-toggle" type="button"><span class="section-number">7</span><span class="section-title">Grading</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-7"><h3>Course grade distribution</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Assessment weights"><table class=""><thead><tr><th scope="col">Assessment</th><th scope="col">Weight</th></tr></thead><tbody><tr><td data-label="Assessment">Exam 1</td><td data-label="Weight">20%</td></tr><tr><td data-label="Assessment">Exam 2</td><td data-label="Weight">20%</td></tr><tr><td data-label="Assessment">Exam 3</td><td data-label="Weight">20%</td></tr><tr><td data-label="Assessment">Attendance</td><td data-label="Weight">20%</td></tr><tr><td data-label="Assessment">Assignments</td><td data-label="Weight">20%</td></tr><tr><td data-label="Assessment"><strong>Total</strong></td><td data-label="Weight"><strong>100%</strong></td></tr></tbody></table></div><h3>Letter grade conversion</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Letter grades"><table class=""><thead><tr><th scope="col">Letter grade</th><th scope="col">Final percentage</th></tr></thead><tbody><tr><td data-label="Letter grade">A</td><td data-label="Final percentage">89.50–100.00</td></tr><tr><td data-label="Letter grade">B</td><td data-label="Final percentage">79.50–89.49</td></tr><tr><td data-label="Letter grade">C</td><td data-label="Final percentage">69.50–79.49</td></tr><tr><td data-label="Letter grade">D</td><td data-label="Final percentage">59.50–69.49</td></tr><tr><td data-label="Letter grade">F</td><td data-label="Final percentage">0–59.49</td></tr></tbody></table></div></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Attendance" id="section-8">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-8" class="section-toggle" type="button"><span class="section-number">8</span><span class="section-title">Attendance</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-8"><p>Regular attendance is important for your learning in neuroanatomy because concepts build on one another throughout the semester. Attendance is recorded at scheduled class meetings and accounts for 20% of the overall course grade.</p>
+<ul><li>Present: 100%</li><li>Unexcused absence: 0%</li><li>Excused absence: excluded from the attendance grade calculation.</li></ul>
+<p>If you need to be absent, contact the instructor as soon as possible. You are responsible for obtaining missed course materials and following up regarding missed exams or assignments. Applicable accommodations and university policies will be respected.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="Class Disruptions" id="section-9">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-9" class="section-toggle" type="button"><span class="section-number">9</span><span class="section-title">Class Disruptions</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-9"><p>During class, please give your full attention to the class. Using devices that are not necessary for the class can distract both you and your classmates. Everyone has the right to education. Kindly silence notifications to help maintain an attentive learning environment. Devices are welcome when needed for course activities or approved accommodations. If you have an emergency that requires you to make or receive phone calls or texts during class, please step out of the classroom to attend to it. Your cooperation is greatly appreciated.</p></div>
+    </section>
+<section class="syllabus-section searchable" data-title="How to Succeed in This Course" id="section-10">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-10" class="section-toggle" type="button"><span class="section-number">10</span><span class="section-title">How to Succeed in This Course</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-10"><ol>
+<li>Do not become discouraged if neuroanatomy seems overwhelming or confusing at first. Many students initially find the terminology, neural pathways, and three-dimensional organization of the nervous system challenging. With consistent effort, regular review, and persistence, these concepts become increasingly understandable and intuitive over time.</li>
+<li>Remember that the human brain is possibly the most complex organ in the body and one of the least understood. Many disciplines study the brain, and even those who devote their careers to studying it do not know everything about it. Neither do I. If you feel confused or overwhelmed by the material, you are not alone. Stay calm, be patient with yourself, and remain persistent.</li>
+<li>Attend class and exams, participate actively, and keep up with each lecture.</li>
+<li>Review lecture notes and learning objectives regularly rather than waiting until just before an exam.</li>
+<li>Use diagrams, anatomical models, and illustrations to understand the location and relationships of neural structures.</li>
+<li>Connect each neural structure with its functions and the consequences of damage or dysfunction.</li>
+<li>Complete assignments carefully, and ask for instructor feedback to improve your understanding.</li>
+<li>Ask for help or clarification when you do not understand something.</li>
+<li>Take responsibility for your own learning and have fun learning.</li>
+</ol></div>
+    </section>
+<section class="syllabus-section searchable" data-title="My Teaching Philosophy" id="section-11">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-11" class="section-toggle" type="button"><span class="section-number">11</span><span class="section-title">My Teaching Philosophy</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-11">
+          <ol>
+            <li>Create a comfortable and respectful learning environment for students.</li>
+            <li>Motivate students to maximize their learning as much as they can.</li>
+            <li>Make learning enjoyable and engaging.</li>
+            <li>Help students apply what they learn to real-life situations.</li>
+            <li>Encourage students to use their knowledge to impact others through their responsibilities positively.
+            </li>
+            <li>Foster students' ability to think critically and analyze course material.</li>
+            <li>Build a classroom where every student feels valued and respects diversity.</li>
+            <li>Facilitate self-directed learning by providing various types of material for students to learn.</li>
+            <li>Recognize the importance of student well-being and create a supportive environment that helps mental and
+              emotional health besides academic growth.</li>
+          </ol>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="Technical Requirements and Assistance" id="section-12">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-12" class="section-toggle" type="button"><span class="section-number">12</span><span class="section-title">Technical Requirements and Assistance</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-12">
+          <p>
+            Whether you’re taking courses in the classroom or online, it’s important to have the right technology and
+            equipment. Visit the
+            <a href="https://campus.und.edu/campus-services/uit/tech-requirements.html" rel="noopener noreferrer"
+              target="_blank">
+              UND Technical Requirements
+            </a>
+            webpage for more information. Students are expected to use their official UND email in the course. For
+            technical assistance, please contact
+            <a href="https://campus.und.edu/campus-services/uit/tech-requirements.html" rel="noopener noreferrer"
+              target="_blank">
+              UND Technical Support
+            </a>.
+            Visit the University Information Technologies (UIT) website for their hours, help documents, and other
+            resources. Visit the UIT website for additional support and information about general tech requirements for
+            students including information about devices, operating systems, software, internet connection, and
+            major-specific tech requirements.
+          </p>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="Student Resources" id="section-13">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-13" class="section-toggle" type="button"><span class="section-number">13</span><span class="section-title">Student Resources</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-13">
+          <p>
+            UND is committed to supporting your academic success and personal well-being. For a comprehensive list of
+            available services, please visit the
+            <a href="https://und.edu/academics/services/index.html" rel="noopener noreferrer" target="_blank">Student
+              Resources Page</a>.
+            Students have access to a wide range of support services, including the
+            <a href="https://und.edu/academics/writing-center/" rel="noopener noreferrer" target="_blank">UND Writing
+              Center</a>,
+            <a href="https://und.edu/academics/services/academic-support/tutoring.html" rel="noopener noreferrer"
+              target="_blank">Tutoring and Learning Services</a>,
+            <a href="https://und.edu/academics/testing-services/index.html" rel="noopener noreferrer"
+              target="_blank">Testing Services</a>,
+            and many other academic and student support resources. Students also have access to the UND Student Resource
+            Site through
+            Blackboard. You are encouraged to become familiar with the tools, tutorials, and resources available within
+            Blackboard, as they can help you successfully navigate the course and make effective use of the
+            <a href="https://und.edu/academics/ttada/academic-technologies/" rel="noopener noreferrer"
+              target="_blank">university’s educational technologies</a>.
+          </p>
+        </div>
+    </section>
+<section class="syllabus-section searchable" data-title="University of North Dakota Policies &amp; Resources" id="section-14">
+      <h2 class="section-heading"><button aria-expanded="true" aria-controls="content-14" class="section-toggle" type="button"><span class="section-number">14</span><span class="section-title">University of North Dakota Policies &amp; Resources</span><span aria-hidden="true" class="chevron">⌄</span></button></h2>
+      <div class="section-content" id="content-14">
+          <h3>14.1. Academic Integrity</h3>
+          <p>Academic integrity is a serious matter, and any deviations from appropriate behavior will be dealt with
+            strongly. At the discretion of the professor, situations of concern may be dealt with as a scholastic matter
+            or a disciplinary matter.</p>
+          <p>As a scholastic matter, the professor has the discretion to determine appropriate penalties to the
+            student’s workload or grade, but the situation may be resolved without involving many individuals. An
+            alternative is to treat the situation as a disciplinary matter, which can result in suspension from the
+            University, or have lesser penalties. Be aware that I view this as a very serious matter, and will have
+            little tolerance of or sympathy for questionable practices. A student who attempts to obtain credit for work
+            that is not their own (whether that be on a paper, quiz, homework assignment, exam, etc.) will likely
+            receive a failing grade for that item of work, and at the professor’s discretion, may also receive a failing
+            grade in the course. Read more in the <a href="https://und.edu/student-life/code-of-student-life.html"
+              rel="noopener noreferrer" target="_blank">Code of Student Life</a>.
+          </p>
+          <h3>14.2. Accessibility for Students</h3>
+          <p>The University of North Dakota is committed to providing equal access to students with documented
+            disabilities. To ensure access to your classes and program, please contact <a
+              href="https://und.edu/student-life/student-disability-resources/index.html" rel="noopener noreferrer"
+              target="_blank">Student Disability Resources</a> to
+            engage in a confidential discussion about accommodations for the classroom, clinical and/or online course
+            settings. Accommodations are not provided retroactively. Students are encouraged to register with Student
+            Disability Resources at the start of their class/program. More information can be obtained by email
+            <a href="mailto:UND.sdr@UND.edu" rel="noopener noreferrer" target="_blank">UND.sdr@UND.edu</a> or by phone
+            at 701.777.2664.
+          </p>
+          <p>If you receive an exam accommodation from Student Disability Resources, please share the letter with the
+            Office of Extended Learning at <a href="mailto:UND.courses@UND.edu" rel="noopener noreferrer"
+              target="_blank">UND.courses@UND.edu</a>.
+          </p>
+          <h3>14.3. Religious Accommodations</h3>
+          <p>UND offers religious accommodations, which are reasonable changes in the academic environment that enable a
+            student to practice or observe a sincerely held religious belief without undue hardship on the University.
+            Examples include time for prayer or the ability to attend religious events or observe a religious holiday.
+            To request an accommodation, complete <a
+              href="https://cm.maxient.com/reportingform.php?UnivofND&amp;layout_id=4" rel="noopener noreferrer"
+              target="_blank">student religious accommodation request form</a>. If you have any
+            questions, you may contact the <a href="https://campus.und.edu/civil-rights/staff.html"
+              rel="noopener noreferrer" target="_blank">Equal Opportunity &amp; Title IX Office</a>.
+          </p>
+          <h3>14.4. Pregnancy Accommodations</h3>
+          <p>Students who need assistance with academic adjustments related to pregnancy or childbirth may contact the
+            Equal Opportunity &amp; Title IX Office to learn about your options. Additional information and services may
+            be found at <a href="https://campus.und.edu/civil-rights/pregnancy.html" rel="noopener noreferrer"
+              target="_blank">Pregnancy Resources</a>.
+          </p>
+          <h3>14.5. Resolution of Problems</h3>
+          <p>Should a problem occur, you should speak to your instructor first. If the problem is not resolved by
+            speaking with your instructor, contact the department chair, and next to the Dean’s office. Should the
+            problem persist after taking these initial steps, you have the right to go to the provost next, and then to
+            the president.</p>
+          <h3>14.6. Notice of Nondiscrimination</h3>
+          <p>It is the policy of the University of North Dakota that no person shall be discriminated against because of
+            race, religion, age, color, gender, disability, national origin, creed, sexual orientation, gender identity,
+            genetic information, marital status, veteran’s status, or political belief or affiliation and the equal
+            opportunity and access to facilities shall be available to all. Concerns regarding Title IX, Title VI, Title
+            VII, ADA, and Section 504 may be addressed to Donna Smith, Assistant Vice President for Equal Opportunity
+            &amp; Title IX and Title IX/ADA Coordinator, by calling 701.777.4171 or emailing <a
+              href="mailto:UND.EO.TitleIX@UND.edu" rel="noopener noreferrer" target="_blank">UND.EO.TitleIX@UND.edu</a>.
+            Concerns can also be directed to the Office for Civil Rights, U.S. Department of Education, 230 S. Dearborn
+            St., 37th Floor, Chicago, IL 60604, or any other federal agency.</p>
+          <h3>14.7. Reporting Discrimination, Harassment, or Sexual Misconduct</h3>
+          <p>If you or a friend has experienced sexual misconduct, such as sexual harassment, sexual assault, domestic
+            violence, dating violence, or stalking, please contact the <a
+              href="https://campus.und.edu/civil-rights/staff.html" rel="noopener noreferrer" target="_blank">Equal
+              Opportunity &amp; Title IX Office</a> or UND’s
+            Title IX Coordinator, Donna Smith, for assistance:</p>
+          <p>701.777.4171; <a href="mailto:donna.smith@UND.edu" rel="noopener noreferrer"
+              target="_blank">donna.smith@UND.edu</a>. You may also contact the Equal Opportunity &amp; Title
+            IX office if you
+            or a friend has experienced discrimination or harassment based on a protected class, such as race, color,
+            national origin, religion, sex, age, disability, sexual orientation, gender identity, genetic information,
+            pregnancy, marital or parental status, veteran's status, or political belief or affiliation.</p>
+          <h3>14.8. Faculty Reporting Obligations Regarding Discrimination, Harassment, and Sexual Misconduct</h3>
+          <p>It is important for students to understand that faculty are required to share with UND’s Title IX
+            Coordinator any incidents of sexual misconduct or of discrimination or harassment based on a protected class
+            they become aware of, even if those incidents occurred in the past or are disclosed as part of a class
+            assignment. This does not mean an investigation will occur if the student does not want that, but it does
+            allow UND to provide resources to help the student continue to be successful at UND. If you have been
+            impacted by discrimination, harassment, or sexual misconduct, you can find information about confidential
+            support services at the <a href="https://campus.und.edu/civil-rights/staff.html" rel="noopener noreferrer"
+              target="_blank">Equal Opportunity &amp; Title IX Office</a>.
+          </p>
+          <h3>14.9. How to Seek Help When in Distress</h3>
+          <p>We know that while college is a wonderful time for most students, some students may struggle or have issues
+            that arise. You may experience students in distress on campus, in your classroom, in your home, or within
+            residence halls. Distressed students may initially seek assistance from faculty, staff members, their
+            parents, and other students. In addition to the support we can provide to each other, there are also
+            professional support services available to students on campus through the Dean of Students and the
+            <a href="https://und.edu/student-life/counseling-center/index.html" rel="noopener noreferrer"
+              target="_blank">University Counseling Center</a>. Both staffs are available to consult with you
+            about getting help or providing
+            a friend with the help that he or she may need. For more information, visit the <a
+              href="https://und.edu/npcc/und-care.html" rel="noopener noreferrer" target="_blank"> UND Cares
+              Program</a>.
+          </p>
+          <h3>14.10. Land Acknowledgement Statement</h3>
+          <p>Today, the University of North Dakota rests on the ancestral lands of the Pembina and Red Lake Bands of
+            Ojibwe and the Dakota Oyate - presently existing as composite parts of the Red Lake, Turtle Mountain, White
+            Earth Bands, and the Dakota Tribes of Minnesota and North Dakota.</p>
+          <p>We acknowledge the people who resided here for generations and recognize that the spirit of the Ojibwe and
+            Oyate people permeates this land. As a university community, we will continue to build upon our relations
+            with the First Nations of the State of North Dakota - the Mandan, Hidatsa, and Arikara Nation,
+            Sisseton-Wahpeton Oyate Nation, Spirit Lake Nation, Standing Rock Sioux Tribe, and Turtle Mountain Band of
+            Chippewa Indians.</p>
+        </div>
+    </section>
+      <div class="notice"><strong>IMPORTANT NOTE:</strong> The instructor reserves the right to update the syllabus as class needs arise. Changes to the schedule, syllabus, course content, assessments, or policies will be communicated promptly through Blackboard.</div>
+    </main>
+</div>
+<footer>Last update: <span id="updatedLabel">December 22, 2026</span></footer>
+<!-- SEMESTER UPDATE GUIDE (instructor only): Edit course-offering JSON to revise the term, meeting, room, office hours, and calendar. Each schedule group is [week, section, rows]. Row fields are [session, date, day, notes, type]. Types: lecture, review, exam, break. The static calendar is a no-JavaScript fallback; update it too if redistributing rows. Review course policies and hyperlinks each term. -->
+<script type="application/json" id="course-offering">
+{
+  "term": "Spring 2027",
+  "meeting": "MWF 1:25–2:15 PM",
+  "location": "Gamble Hall, Room 235",
+  "officeHours": "TBD",
+  "lastUpdated": "December 22, 2026",
+  "modules": {
+    "1": "Section I – Foundations, Central Nervous System, and Neural Control",
+    "2": "Section II – Cranial Nerves and Associated Sensory and Motor Systems",
+    "3": "Section III – Brain Support Systems and Integrated Functional Neuroanatomy"
+  },
+  "schedule": [
+    [
+      1,
+      1,
+      [
+        [
+          "—",
+          "Jan 11",
+          "Mon",
+          "No class – Semester begins at 4 PM",
+          "break"
+        ],
+        [
+          "1",
+          "Jan 13",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "2",
+          "Jan 15",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        [
+          "—",
+          "Jan 18",
+          "Mon",
+          "No class – MLK Day",
+          "break"
+        ],
+        [
+          "3",
+          "Jan 20",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "4",
+          "Jan 22",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      3,
+      1,
+      [
+        [
+          "5",
+          "Jan 25",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "6",
+          "Jan 27",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "7",
+          "Jan 29",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      4,
+      1,
+      [
+        [
+          "8",
+          "Feb 1",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "9",
+          "Feb 3",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "10",
+          "Feb 5",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      5,
+      1,
+      [
+        [
+          "11",
+          "Feb 8",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "12",
+          "Feb 10",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "13",
+          "Feb 12",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      6,
+      1,
+      [
+        [
+          "—",
+          "Feb 15",
+          "Mon",
+          "No class – Presidents’ Day",
+          "break"
+        ],
+        [
+          "14",
+          "Feb 17",
+          "Wed",
+          "Exam 1 review",
+          "review"
+        ],
+        [
+          "15",
+          "Feb 19",
+          "Fri",
+          "EXAM 1",
+          "exam"
+        ]
+      ]
+    ],
+    [
+      7,
+      2,
+      [
+        [
+          "16",
+          "Feb 22",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "17",
+          "Feb 24",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "18",
+          "Feb 26",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      8,
+      2,
+      [
+        [
+          "19",
+          "Mar 1",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "20",
+          "Mar 3",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "21",
+          "Mar 5",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      9,
+      2,
+      [
+        [
+          "—",
+          "Mar 8",
+          "Mon",
+          "Spring break",
+          "break"
+        ],
+        [
+          "—",
+          "Mar 10",
+          "Wed",
+          "Spring break",
+          "break"
+        ],
+        [
+          "—",
+          "Mar 12",
+          "Fri",
+          "Spring break",
+          "break"
+        ]
+      ]
+    ],
+    [
+      10,
+      2,
+      [
+        [
+          "22",
+          "Mar 15",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "23",
+          "Mar 17",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "24",
+          "Mar 19",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      11,
+      2,
+      [
+        [
+          "25",
+          "Mar 22",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "26",
+          "Mar 24",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "—",
+          "Mar 26",
+          "Fri",
+          "No class – Holiday break",
+          "break"
+        ]
+      ]
+    ],
+    [
+      12,
+      2,
+      [
+        [
+          "—",
+          "Mar 29",
+          "Mon",
+          "No class – Holiday break",
+          "break"
+        ],
+        [
+          "27",
+          "Mar 31",
+          "Wed",
+          "Exam 2 review",
+          "review"
+        ],
+        [
+          "28",
+          "Apr 2",
+          "Fri",
+          "EXAM 2",
+          "exam"
+        ]
+      ]
+    ],
+    [
+      13,
+      3,
+      [
+        [
+          "29",
+          "Apr 5",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "30",
+          "Apr 7",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "31",
+          "Apr 9",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      14,
+      3,
+      [
+        [
+          "32",
+          "Apr 12",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "33",
+          "Apr 14",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "34",
+          "Apr 16",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      15,
+      3,
+      [
+        [
+          "35",
+          "Apr 19",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "36",
+          "Apr 21",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "37",
+          "Apr 23",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      16,
+      3,
+      [
+        [
+          "38",
+          "Apr 26",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "39",
+          "Apr 28",
+          "Wed",
+          "",
+          "lecture"
+        ],
+        [
+          "40",
+          "Apr 30",
+          "Fri",
+          "",
+          "lecture"
+        ]
+      ]
+    ],
+    [
+      17,
+      3,
+      [
+        [
+          "41",
+          "May 3",
+          "Mon",
+          "",
+          "lecture"
+        ],
+        [
+          "42",
+          "May 5",
+          "Wed",
+          "Exam 3 review",
+          "review"
+        ]
+      ]
+    ],
+    [
+      18,
+      3,
+      [
+        [
+          "43",
+          "May 14",
+          "Fri",
+          "EXAM 3 (1:00–3:00 PM)",
+          "exam"
+        ]
+      ]
+    ]
+  ]
+}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var sections = Array.from(document.querySelectorAll('.syllabus-section'));
+  var buttons = Array.from(document.querySelectorAll('.section-toggle'));
+  var expandButton = document.getElementById('expandAll');
+  var searchInput = document.getElementById('sectionSearch');
+  var searchStatus = document.getElementById('searchStatus');
+  var navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+  var savedOpen = null;
+  function setText(id, value) {
+    if (value) document.getElementById(id).textContent = value;
+  }
+
+  function renderOffering() {
+    try {
+      var offering = JSON.parse(document.getElementById('course-offering').textContent);
+      if (!Array.isArray(offering.schedule) || !offering.schedule.length) throw new Error('Missing schedule');
+      setText('termLabel', '• ' + offering.term);
+      setText('meetingLabel', offering.meeting);
+      setText('locationLabel', offering.location);
+      setText('officeHoursLabel', offering.officeHours);
+      setText('updatedLabel', offering.lastUpdated);
+      var tbody = document.getElementById('schedule-body');
+      var fragment = document.createDocumentFragment();
+      var lastModule = null;
+      var labels = ['Session','Date','Day','Topic / Notes'];
+      var classes = ['session-cell','calendar-date','calendar-day','calendar-note'];
+      offering.schedule.forEach(function(group) {
+        var week = group[0], module = group[1], rows = group[2];
+        if (!Array.isArray(rows) || !rows.length) throw new Error('Invalid week');
+        if (module !== lastModule) {
+          var tr = document.createElement('tr'); tr.className = 'module-row';
+          var th = document.createElement('th'); th.colSpan = 5; th.scope = 'colgroup';
+          th.textContent = offering.modules[module]; tr.appendChild(th); fragment.appendChild(tr);
+          lastModule = module;
+        }
+        rows.forEach(function(row,i) {
+          if (!Array.isArray(row) || row.length !== 5 || ['lecture','review','exam','break'].indexOf(row[4]) === -1) throw new Error('Invalid schedule row');
+          var tr = document.createElement('tr');
+          tr.className = row[4] + '-row' + (i === 0 ? ' week-start' : '');
+          if (i === 0) {
+            var weekCell = document.createElement('th');
+            weekCell.className = 'week-cell'; weekCell.scope = 'rowgroup'; weekCell.rowSpan = rows.length;
+            weekCell.setAttribute('data-label','Week'); weekCell.textContent = week; tr.appendChild(weekCell);
+          }
+          row.slice(0,4).forEach(function(value,j) {
+            var td = document.createElement('td');
+            td.className = classes[j]; td.setAttribute('data-label',labels[j]); td.textContent = value;
+            tr.appendChild(td);
+          });
+          fragment.appendChild(tr);
+        });
+      });
+      tbody.textContent = '';
+      tbody.appendChild(fragment);
+    } catch (error) {
+      console.warn('Course offering could not be rendered; showing static calendar.', error);
+    }
+  }
+  renderOffering();
+
+  function contentFor(button) {
+    return document.getElementById(button.getAttribute('aria-controls'));
+  }
+  function setOpen(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    contentFor(button).classList.toggle('hidden', !open);
+  }
+  function visibleButtons() {
+    return buttons.filter(function (b) { return !b.closest('.syllabus-section').classList.contains('hidden'); });
+  }
+  function updateExpandLabel() {
+    var shown = visibleButtons();
+    var allOpen = shown.length > 0 && shown.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    expandButton.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    expandButton.disabled = shown.length === 0;
+  }
+  buttons.forEach(function (b) {
+    setOpen(b, false);
+    b.addEventListener('click', function () {
+      setOpen(b, b.getAttribute('aria-expanded') !== 'true');
+      updateExpandLabel();
+    });
+  });
+  expandButton.addEventListener('click', function () {
+    var shown = visibleButtons();
+    var open = !shown.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    shown.forEach(function (b) { setOpen(b, open); });
+    updateExpandLabel();
+  });
+
+  function clearHighlights(section) {
+    Array.from(section.querySelectorAll('mark.search-highlight')).forEach(function (mark) {
+      var parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    });
+  }
+  function highlight(section, query) {
+    // Avoid stateful regex.test on successive text nodes.
+      var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var rx = new RegExp(escaped, 'gi');
+    var check = new RegExp(escaped, 'i');
+    var walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentElement;
+        if (!p || p.closest('mark.search-highlight, script, style, button, input')) return NodeFilter.FILTER_REJECT;
+        return check.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment(), last = 0;
+      node.nodeValue.replace(rx, function (match, offset) {
+        frag.appendChild(document.createTextNode(node.nodeValue.slice(last, offset)));
+        var mark = document.createElement('mark');
+        mark.className = 'search-highlight';
+        mark.textContent = match; frag.appendChild(mark);
+        last = offset + match.length;
+        return match;
+      });
+      frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function applySearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    if (q && savedOpen === null) {
+      savedOpen = buttons.map(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+    }
+    var matches = 0;
+    sections.forEach(function (section, i) {
+      clearHighlights(section);
+      var match = !q || section.textContent.toLowerCase().indexOf(q) !== -1;
+      section.classList.toggle('hidden', !match);
+      navLinks[i].classList.toggle('hidden', !match);
+      if (q && match) { setOpen(buttons[i], true); highlight(section, q); }
+      if (!q && savedOpen !== null) setOpen(buttons[i], savedOpen[i]);
+      if (match) matches++;
+    });
+    if (!q) savedOpen = null;
+    searchStatus.textContent = q ? (matches ? matches + (matches === 1 ? ' matching section' : ' matching sections') : 'No matching sections. Try another search.') : '';
+    updateExpandLabel();
+  }
+  searchInput.addEventListener('input', applySearch);
+
+  function openTarget(id) {
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('syllabus-section')) return;
+    if (searchInput.value) { searchInput.value = ''; applySearch(); }
+    setOpen(target.querySelector('.section-toggle'), true);
+    updateExpandLabel();
+  }
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () { openTarget(link.getAttribute('data-nav')); });
+  });
+  window.addEventListener('hashchange', function () { openTarget(location.hash.slice(1)); });
+
+  var themeToggle = document.getElementById('themeToggle');
+  function setTheme(dark) {
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  setTheme(false);
+  themeToggle.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    setTheme(dark);
+  });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+  var topbar = document.querySelector('.topbar');
+  function updateHeaderHeight() {
+    root.style.setProperty('--topbar-height', topbar.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', updateHeaderHeight);
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(topbar);
+  function progress() {
+    var pct = (window.pageYOffset || root.scrollTop || 0) / Math.max(1, root.scrollHeight - root.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = Math.min(100, Math.max(0,pct)) + '%';
+  }
+  window.addEventListener('scroll', progress, {passive:true});
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === entry.target.id); });
+        }
+      });
+    }, {rootMargin:'-25% 0px -65% 0px'});
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  var readButton = document.getElementById('readSelectionBtn');
+  var pause = document.getElementById('pauseResumeBtn');
+  var stop = document.getElementById('stopReadingBtn');
+  var status = document.getElementById('readAloudStatus');
+  var selection = '', current = null;
+  var supportsSpeech = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  function selectedText() { return window.getSelection ? window.getSelection().toString().trim() : ''; }
+  function rememberSelection() { var s = selectedText(); if (s) selection = s; }
+  function resetReading(message) {
+    current = null;
+    pause.classList.add('hidden'); stop.classList.add('hidden');
+    pause.textContent = 'Pause'; status.textContent = message || '';
+  }
+  document.addEventListener('selectionchange', rememberSelection);
+  readButton.addEventListener('pointerdown', rememberSelection);
+  readButton.addEventListener('mousedown', rememberSelection);
+  readButton.addEventListener('click', function () {
+    var text = selectedText() || selection;
+    if (!supportsSpeech) { status.textContent = 'Read aloud is unavailable in this browser. Use your device’s screen reader or text-to-speech feature.'; return; }
+    if (!text) { status.textContent = 'Select text on the page first, then choose “Read selected text.”'; return; }
+    window.speechSynthesis.cancel();
+    var utterance = new SpeechSynthesisUtterance(text); current = utterance;
+    utterance.lang = 'en-US';
+    utterance.onstart = function () {
+      if (current !== utterance) return;
+      status.textContent = 'Reading selected text.';
+      pause.classList.remove('hidden'); stop.classList.remove('hidden');
+      pause.textContent = 'Pause';
+    };
+    utterance.onpause = function () { if (current === utterance) { status.textContent = 'Reading paused.'; pause.textContent='Resume'; } };
+    utterance.onresume = function () { if (current === utterance) { status.textContent = 'Reading selected text.'; pause.textContent='Pause'; } };
+    utterance.onend = function () { if (current === utterance) resetReading('Finished reading selected text.'); };
+    utterance.onerror = function () { if (current === utterance) resetReading('Read aloud could not start or finish on this device.'); };
+    window.speechSynthesis.speak(utterance);
+  });
+  pause.addEventListener('click', function () {
+    if (!supportsSpeech || !current) return;
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    else if (window.speechSynthesis.speaking) window.speechSynthesis.pause();
+  });
+  stop.addEventListener('click', function () {
+    if (supportsSpeech) window.speechSynthesis.cancel();
+    resetReading('Reading stopped.');
+  });
+  window.addEventListener('beforeunload', function () { if (supportsSpeech) window.speechSynthesis.cancel(); });
+
+  root.classList.remove('no-js'); root.classList.add('js');
+  openTarget(location.hash.slice(1));
+  updateExpandLabel(); updateHeaderHeight(); progress();
+})();
+
+</script>
+</body>
+</html>
